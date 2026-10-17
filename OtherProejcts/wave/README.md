@@ -1,29 +1,71 @@
+# WAVE — Web Application and Visual Experience
 
-# Web Applications (WA) - Repository Template
+WAVE is a group project created for the Web Applications course at the University of Padua. The project explores the design and development of an online clothes shopping application, including a storefront, an administration area, and supporting reports and design materials.
 
-This repository is a template repository for the homeworks to be developed in the [Web App](https://iiia.dei.unipd.it/education/web-applications/) course.
+The repository contains both the course documentation and a Java web application prototype. The prototype includes admin functionality for managing customers and products. The shopping cart and checkout are described in the design materials, but a complete order and payment flow is not present in the tracked application code.
 
-The homeworks are carried out by groups of students and this HWs will include in two parts.
-    Part-1: It will include in report form.
-    Part-2: In this part we will deliver our complete project.
+## Project Scope
 
-*Web Applications* is a course of the
+The project was designed around two main areas:
 
-* [Master Degree in Computer Engineering](https://degrees.dei.unipd.it/master-degrees/computer-engineering/) of the  [Department of Information Engineering](https://www.dei.unipd.it/en/), [University of Padua](https://www.unipd.it/en/), Italy.
+- **Customer storefront:** browse clothing categories, view products, and use account and shopping-cart interfaces.
+- **Administration:** manage product and customer records through an admin area.
 
-### Organisation of the repository ###
+The course materials document the intended design and user interface. The implementation is a prototype, so some planned storefront features are represented by static pages or mockups rather than a complete working shopping flow.
 
-The repository is organised as follows:
+## Features in the Application Code
 
-* `code`: this folder contains the source code of the developed system.
-* `runs`: this folder contains the runs produced by the developed system.
-* `results`: this folder contains the performance scores of the runs.
-* `homework-1`: this folder contains the report describing the techniques applied and insights gained.
-* `homework-2`: this folder contains the final complete project.
-* `mockup` : this folder contain a mockup file, which describe visually our project front-end. 
-* `slides`: this folder contains the slides used for presenting the conducted project.
+- JSP pages for the home page, clothing categories, About Us, Contact Us, login, and registration
+- Admin login with session-based access and logout
+- Admin registration
+- Product management: add, list, edit, and delete products
+- Customer management: add, list, edit, and delete customer records
+- PostgreSQL access through JDBC and Java Servlets
+- CSS, JavaScript, fonts, and image assets for the web interface
 
-### License ###
+## Design and Course Deliverables
 
-All the contents of this repository are shared using the [Creative Commons Attribution-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-sa/4.0/).
+The repository also includes:
 
+- A LaTeX report describing the project and its design
+- UI mockups for pages such as Home, Admin, Product Details, Customer Details, and Cart
+- A class diagram and a sequence diagram
+- A PowerPoint presentation
+- An editable Balsamiq mockup file and presentation/logic-layer material
+
+### Home Page Mockup
+
+![WAVE home page mockup](mockup/Home.png)
+
+More interface mockups are available in [`mockup/`](mockup/).
+
+## Technology
+
+| Area | Technology |
+|---|---|
+| Language | Java 19 |
+| Web layer | JSP and Java Servlets |
+| Build | Apache Maven |
+| Database | PostgreSQL |
+| Database access | JDBC |
+| Web server | Apache Tomcat 9 |
+| Front-end styling | CSS, Bootstrap 5, and JavaScript |
+
+## Repository Structure
+
+```text
+OtherProejcts/wave/
+├── ClassDiagram/          # Class diagram files
+├── SequenceDiagram/       # Sequence diagram image
+├── code/                  # Placeholder file; application source is under homework-2/wave
+├── homework-1/            # LaTeX project report and report assets
+├── homework-2/
+│   ├── wave.pptx          # Course presentation
+│   └── wave/              # Maven Java web application
+│       ├── pom.xml
+│       └── src/main/
+│           ├── java/      # Servlet classes
+│           └── webapp/    # JSP pages and web assets
+├── mockup/                # UI images, editable mockup, and related material
+├── results/               # Results placeholder
+└── slides/                # Slides placeholder
