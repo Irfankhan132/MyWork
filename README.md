@@ -6,7 +6,7 @@ I am a Software Developer with an MSc in Computer Engineering from the Universit
 
 ## Projects
 
-### 💬 Property Maintenance Portal (PHP, Laravel REST APIs, React.js, JavaScript, PostgreSQL, Vite, Postman)
+### 🏨 Property Maintenance Portal (PHP, Laravel REST APIs, React.js, JavaScript, PostgreSQL, Vite, Postman)
 A role-based property maintenance platform where tenants report repair issues with optional photos, managers review and assign requests, and technicians record progress and resolution notes. The application tracks the full request lifecycle, preserves status history, and includes secure tenant invitation management for individual rental units.
 
 ### 🩺 Medical-Chatbot
