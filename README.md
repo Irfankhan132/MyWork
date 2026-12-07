@@ -6,15 +6,23 @@ I am a Software Developer with an MSc in Computer Engineering from the Universit
 
 ## Projects
 
-### 💬 ChatApp-IN-JAVA
-A desktop chat application developed in Java to explore network programming and client-server communication.  
-The project demonstrates communication between users using Java sockets and networking concepts.  
-It helped me gain practical experience with Java application development and socket-based systems.
+### 💬 Property Maintenance Portal (PHP, Laravel REST APIs, React.js, JavaScript, PostgreSQL, Vite, Postman)
+A role-based property maintenance platform where tenants report repair issues with optional photos, managers review and assign requests, and technicians record progress and resolution notes. The application tracks the full request lifecycle, preserves status history, and includes secure tenant invitation management for individual rental units.
+
+### 🩺 Medical-Chatbot
+An AI-powered Medical Document Assistant that allows users to upload PDF documents and ask questions about their content.  
+It uses FastAPI, Streamlit, LangChain, Pinecone, HuggingFace embeddings, Groq LLMs, PostgreSQL, JWT authentication, and Retrieval-Augmented Generation (RAG).  
+The system supports hybrid search, reranking, conversation memory, document summaries, citations, multiple chat sessions, and an evaluation dashboard.
 
 ### 🏥 ClinicBookingSystem
 A full-stack clinic booking application for managing patient appointments, doctors, services, and available time slots.  
 The frontend provides a responsive booking interface, while the backend handles appointment management and database operations.  
 The project demonstrates full-stack development using React, Express, APIs, and database-driven application logic.
+
+### 💬 ChatApp-IN-JAVA
+A desktop chat application developed in Java to explore network programming and client-server communication.  
+The project demonstrates communication between users using Java sockets and networking concepts.  
+It helped me gain practical experience with Java application development and socket-based systems.
 
 ### 🏨 HospitalManagementSystem
 A Hospital Management System developed as part of my Advanced Programming Language course.  
@@ -31,10 +39,6 @@ A Knowledge Graph and data engineering project based on football player and mark
 The project includes ontology modeling, OWL/RDF, Python-based data cleaning and serialization, GraphDB, SPARQL queries, and data analysis.  
 It demonstrates practical experience with Semantic Web technologies, graph data modeling, data engineering, and visualization.
 
-### 🩺 Medical-Chatbot
-An AI-powered Medical Document Assistant that allows users to upload PDF documents and ask questions about their content.  
-It uses FastAPI, Streamlit, LangChain, Pinecone, HuggingFace embeddings, Groq LLMs, PostgreSQL, JWT authentication, and Retrieval-Augmented Generation (RAG).  
-The system supports hybrid search, reranking, conversation memory, document summaries, citations, multiple chat sessions, and an evaluation dashboard.
 
 ### 🎓 MyThesis
 This folder contains my MSc thesis completed in Computer Engineering at the University of Padua.  
