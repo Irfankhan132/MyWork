@@ -1,0 +1,49 @@
+// User: tenant@example.test
+// Password: 4BkgBd0VFn4Qi7OXIhNZ ==> Password for the test user
+
+// manager email: manager@example.test
+// password: slHhMOk8OhNXqgFBu2wW
+
+// Technician email: technician@example.test
+// password: hSZbczfCqe2bMmmQxSCn
+
+// "invitation_path for second tenant2": "/#tenant-invite=f0cb26f87fc4f7cfa0b7b2ccb2caf9498722e34ed1f3d5501fb189fcb203e94c"
+
+
+for second tenant
+{
+    "message": "Invitation accepted. You can now sign in.",
+    "email": "tenant2@example.test",
+    "unit_number": "2A"
+    Password: Hacker082132@
+}
+
+for 3rd tenant
+ "id": 4,
+    "email": "tenant3@example.test",
+    "unit_id": 2,
+    "unit_number": "2A",
+    "expires_at": "2026-12-08T19:38:10+00:00",
+    "invitation_path": "/#tenant-invite=a5fac4cd45b6b8b3ec2ae11dcbb62ea330d3d205681792d96a782a44a1649ee2"
+
+Demo Tenant 3
+Email: tenant3@example.test
+Password: Hacker132082@
+
+Demo Tenant 4
+Email: tenant4@example.test
+password: irfankhan082@
+
+Demo Tenant 6
+Email: tenant6@example.test
+password: Khan12345678@
+
+
+{
+    "id": 8,
+    "email": "tenant7@example.test",
+    "unit_id": 2,
+    "unit_number": "2A",
+    "expires_at": "2026-12-09T13:17:59+00:00",
+    "invitation_path": "/#tenant-invite=deaf74a0cb00c6d71467b5f845992aebe13fcbd020aff84e55d5f8354ca647b2"
+}
