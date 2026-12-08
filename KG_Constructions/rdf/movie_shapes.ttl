@@ -1,0 +1,113 @@
+@prefix ex: <https://example.org/moviekg/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+owl:Class rdfs:subClassOf rdfs:Class .
+
+owl:DatatypeProperty rdfs:subClassOf rdf:Property .
+
+ex:ActingRoleShape a sh:NodeShape ;
+    sh:property [ sh:class ex:Movie ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:inMovie ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path ex:characterName ;
+            sh:pattern "\\S" ],
+        [ sh:class ex:Person ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:heldBy ] ;
+    sh:targetClass ex:ActingRole .
+
+ex:CrewRoleShape a sh:NodeShape ;
+    sh:property [ sh:class ex:Movie ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:inMovie ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:department ;
+            sh:pattern "\\S" ],
+        [ sh:class ex:Person ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:heldBy ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:job ;
+            sh:pattern "\\S" ] ;
+    sh:targetClass ex:CrewRole .
+
+ex:MovieShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path ex:needsSourceReview ],
+        [ sh:class ex:Language ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:spokenLanguage ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path ex:overview ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rdfs:label ;
+            sh:pattern "\\S" ],
+        [ sh:class ex:Country ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:productionCountry ],
+        [ sh:class ex:Company ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:producedBy ],
+        [ sh:class ex:Genre ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasGenre ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path ex:originalTitle ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path ex:titleSource ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path ex:imdbId ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:minExclusive 0.0 ;
+            sh:path ex:runtimeMinutes ],
+        [ sh:class ex:Keyword ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ex:hasKeyword ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path ex:releaseDate ] ;
+    sh:targetClass ex:Movie .
+

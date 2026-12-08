@@ -1,0 +1,135 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+owl:Class rdfs:subClassOf rdfs:Class .
+
+owl:DatatypeProperty rdfs:subClassOf rdf:Property .
+
+<https://example.org/moviekg/ontology/ActingRoleShape> a sh:NodeShape ;
+    sh:property [ sh:class <https://example.org/moviekg/ontology/Movie> ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/inMovie> ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path <https://example.org/moviekg/ontology/characterName> ;
+            sh:pattern "\\S" ],
+        [ sh:class <https://example.org/moviekg/ontology/Person> ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/heldBy> ] ;
+    sh:targetClass <https://example.org/moviekg/ontology/ActingRole> .
+
+<https://example.org/moviekg/ontology/CrewRoleShape> a sh:NodeShape ;
+    sh:property [ sh:class <https://example.org/moviekg/ontology/Movie> ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/inMovie> ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/moviekg/ontology/department> ;
+            sh:pattern "\\S" ],
+        [ sh:class <https://example.org/moviekg/ontology/Person> ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/heldBy> ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/moviekg/ontology/job> ;
+            sh:pattern "\\S" ] ;
+    sh:targetClass <https://example.org/moviekg/ontology/CrewRole> .
+
+<https://example.org/moviekg/ontology/MovieShape> a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/moviekg/ontology/needsSourceReview> ],
+        [ sh:class <https://example.org/moviekg/ontology/Language> ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/spokenLanguage> ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path <https://example.org/moviekg/ontology/overview> ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path rdfs:label ;
+            sh:pattern "\\S" ],
+        [ sh:class <https://example.org/moviekg/ontology/Country> ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/productionCountry> ],
+        [ sh:class <https://example.org/moviekg/ontology/Company> ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/producedBy> ],
+        [ sh:class <https://example.org/moviekg/ontology/Genre> ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/hasGenre> ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path <https://example.org/moviekg/ontology/originalTitle> ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path <https://example.org/moviekg/ontology/titleSource> ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path <https://example.org/moviekg/ontology/imdbId> ;
+            sh:pattern "\\S" ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:minExclusive 0.0 ;
+            sh:path <https://example.org/moviekg/ontology/runtimeMinutes> ],
+        [ sh:class <https://example.org/moviekg/ontology/Keyword> ;
+            sh:minCount 0 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/hasKeyword> ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:minCount 0 ;
+            sh:path <https://example.org/moviekg/ontology/releaseDate> ] ;
+    sh:targetClass <https://example.org/moviekg/ontology/Movie> .
+
+<https://example.org/moviekg/ontology/RatingShape> a sh:NodeShape ;
+    sh:property [ sh:class <https://example.org/moviekg/ontology/User> ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/ratedBy> ],
+        [ sh:class <https://example.org/moviekg/ontology/Movie> ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path <https://example.org/moviekg/ontology/ratedMovie> ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path <https://example.org/moviekg/ontology/ratingTimestamp> ],
+        [ sh:datatype xsd:decimal ;
+            sh:in ( 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0 ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path <https://example.org/moviekg/ontology/ratingValue> ] ;
+    sh:targetClass <https://example.org/moviekg/ontology/Rating> .
+

@@ -1,0 +1,1223 @@
+@prefix ex: <https://example.org/moviekg/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ActingRole a rdfs:Class ;
+    rdfs:label "ActingRole" ;
+    rdfs:subClassOf ex:Role .
+
+ex:Company a rdfs:Class ;
+    rdfs:label "Company" .
+
+ex:Country a rdfs:Class ;
+    rdfs:label "Country" .
+
+ex:CrewRole a rdfs:Class ;
+    rdfs:label "CrewRole" ;
+    rdfs:subClassOf ex:Role .
+
+ex:Genre a rdfs:Class ;
+    rdfs:label "Genre" .
+
+ex:Keyword a rdfs:Class ;
+    rdfs:label "Keyword" .
+
+ex:Language a rdfs:Class ;
+    rdfs:label "Language" .
+
+ex:Movie a rdfs:Class ;
+    rdfs:label "Movie" .
+
+ex:Person a rdfs:Class ;
+    rdfs:label "Person" .
+
+ex:Role a rdfs:Class ;
+    rdfs:label "Role" .
+
+ex:characterName a rdf:Property ;
+    rdfs:label "characterName" ;
+    rdfs:domain ex:ActingRole ;
+    rdfs:range xsd:string .
+
+ex:department a rdf:Property ;
+    rdfs:label "department" ;
+    rdfs:domain ex:CrewRole ;
+    rdfs:range xsd:string .
+
+ex:hasGenre a rdf:Property ;
+    rdfs:label "hasGenre" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Genre .
+
+ex:hasKeyword a rdf:Property ;
+    rdfs:label "hasKeyword" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Keyword .
+
+ex:heldBy a rdf:Property ;
+    rdfs:label "heldBy" ;
+    rdfs:domain ex:Role ;
+    rdfs:range ex:Person .
+
+ex:imdbId a rdf:Property ;
+    rdfs:label "imdbId" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:string .
+
+ex:inMovie a rdf:Property ;
+    rdfs:label "inMovie" ;
+    rdfs:domain ex:Role ;
+    rdfs:range ex:Movie .
+
+ex:job a rdf:Property ;
+    rdfs:label "job" ;
+    rdfs:domain ex:CrewRole ;
+    rdfs:range xsd:string .
+
+ex:needsSourceReview a rdf:Property ;
+    rdfs:label "needsSourceReview" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:boolean .
+
+ex:originalTitle a rdf:Property ;
+    rdfs:label "originalTitle" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:string .
+
+ex:overview a rdf:Property ;
+    rdfs:label "overview" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:string .
+
+ex:producedBy a rdf:Property ;
+    rdfs:label "producedBy" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Company .
+
+ex:productionCountry a rdf:Property ;
+    rdfs:label "productionCountry" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Country .
+
+ex:releaseDate a rdf:Property ;
+    rdfs:label "releaseDate" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:date .
+
+ex:runtimeMinutes a rdf:Property ;
+    rdfs:label "runtimeMinutes" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:decimal .
+
+ex:spokenLanguage a rdf:Property ;
+    rdfs:label "spokenLanguage" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Language .
+
+ex:titleSource a rdf:Property ;
+    rdfs:label "titleSource" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:string .
+
+<https://example.org/moviekg/resource/acting-role/00bd03d12fcb397acd1b60712ae815ab3c7e65ccd6a878f56255476796233fd5> a ex:ActingRole ;
+    ex:characterName "Mrs. Davis (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12133> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/0c5b358854de0ab546b4c17bff058cf8f387ac15211a5e57c8c0246ed77b7d6d> a ex:ActingRole ;
+    ex:characterName "Buzz Lightyear (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12898> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/28cdf047ceaef8ec1b669dd4337a7781d2e2b9d0c3bfa01308dfb32a64397d20> a ex:ActingRole ;
+    ex:characterName "TV Announcer (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/37221> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/4697a311fa0f55b7bf088dd8c40a3e1554b63c4ef66262d072fe98d0703a158d> a ex:ActingRole ;
+    ex:characterName "Woody (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/31> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/52a94310c7ed958de992b97366307948900cd060ea0a5c074659a700f8c948f1> a ex:ActingRole ;
+    ex:characterName "Slinky Dog (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12899> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/619a38b338223000ab2017adff32b8c60146de3155fb01a4c59ab36318afdcaf> a ex:ActingRole ;
+    ex:characterName "Hamm (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7907> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/7208045bb50840c2caf87da53c63970eb795d476792e787644326a6627f968b1> a ex:ActingRole ;
+    ex:characterName "Sergeant (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8655> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/7607922ce80f239b564db64f9b7d83fe4ad7656234967d508a773984f9b04f6d> a ex:ActingRole ;
+    ex:characterName "Mr. Potato Head (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7167> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/c855b8e9326527df7225e02115307fa1963724692dad40865e439bbb88b13fd6> a ex:ActingRole ;
+    ex:characterName "Andy (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1116442> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/d45613be282aff5025ab367567009d051d41ff14bea07230e5b15dbecc2376e5> a ex:ActingRole ;
+    ex:characterName "Rex (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12900> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/da17449aea924522c3a6b4e66dbad43d724c32b0092a44b52f71863d9a017b45> a ex:ActingRole ;
+    ex:characterName "Bo Peep (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8873> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/eb24a7d154deb323b217b8e7184375d7b90bad2779dc8a65099136302a42524e> a ex:ActingRole ;
+    ex:characterName "Sid (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12901> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/acting-role/faf7d238ac0dc82de28d07b752a7caaf43c93acc4856b03587ca6033891baa81> a ex:ActingRole ;
+    ex:characterName "Hannah (voice)" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12903> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> .
+
+<https://example.org/moviekg/resource/crew-role/01fe995c72d8d12987e5aef6a3a1ae56c635bfae96f5586bbec0ee2d930bb50b> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748719> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Production Coordinator" .
+
+<https://example.org/moviekg/resource/crew-role/03714d5764c78f1f8d10b95754a369630df1e512d0d7572f52a09161dcb7d1b4> a ex:CrewRole ;
+    ex:department "Crew" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/953331> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Executive Music Producer" .
+
+<https://example.org/moviekg/resource/crew-role/072c42a96b6d496fe2444f15afe7a3ca739689ebc0894fbf546207c59452c3c2> a ex:CrewRole ;
+    ex:department "Art" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1458006> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Title Designer" .
+
+<https://example.org/moviekg/resource/crew-role/07b31ebc198b63d8d2ac67022a5de826fda4ca6943fa746ebe6c21a5b0182b3d> a ex:CrewRole ;
+    ex:department "Art" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7961> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Sculptor" .
+
+<https://example.org/moviekg/resource/crew-role/086c751b406903d7bb70df36699b749b43251c6aa4a1f25f0432c6ec8f52d42c> a ex:CrewRole ;
+    ex:department "Writing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7911> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Original Story" .
+
+<https://example.org/moviekg/resource/crew-role/08a0bc4ead30c749a6a12e8aeafdb62ce393056fc2af7801f55e442a69d6a4cc> a ex:CrewRole ;
+    ex:department "Crew" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748557> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Supervising Technical Director" .
+
+<https://example.org/moviekg/resource/crew-role/0e028a8f1f55c488bdeca17bc8d5c3b1c3d67208a128b8493e7a61f84b36609f> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748513> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Negative Cutter" .
+
+<https://example.org/moviekg/resource/crew-role/0f549f0bb7c856fe45fa0c231c642945d013b4be514bb33ab416bd0dd29308f4> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748682> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/1028d96ef5f5241e5774108023f481974412e922f653431dcf48c2d3c20c4125> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748699> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Visual Effects" .
+
+<https://example.org/moviekg/resource/crew-role/122fe62d421f6de49b514585850c57a5d248322e7e50d8bf27033c893171687f> a ex:CrewRole ;
+    ex:department "Writing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7879> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Original Story" .
+
+<https://example.org/moviekg/resource/crew-role/1a96640448217742a67c8360b31f3c72ab3a97a64cf9a4523dc7144e6473453f> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8010> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/1de1c95185c3df5c90c95785491c56cad261275489b4f21c812ac4020e951d81> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12909> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Production Supervisor" .
+
+<https://example.org/moviekg/resource/crew-role/1eb418e46cf0a6546f30b5ebfab4d39e62307e192f84556dc34caf9de80b9fee> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748716> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Assistant Editor" .
+
+<https://example.org/moviekg/resource/crew-role/1fc459771c3f54b6d5d5fa4397fd9787234f1ae519bb612db8d12a8883721cb3> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1372885> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Music Editor" .
+
+<https://example.org/moviekg/resource/crew-role/2335da9b1cf6df0b7bd75bf93a3826045e7b2de7a7108bfeb7eb8f0d5d7596bf> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Character Designer" .
+
+<https://example.org/moviekg/resource/crew-role/233c77ffaca8a312af678fcafd42cff60a3ea45f5b86dc7d2c57c80d783387a7> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1552883> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Foley Editor" .
+
+<https://example.org/moviekg/resource/crew-role/238fc0016545d0ad7c46659724fcd5fce848920bdd99af7f4878ac441fb48172> a ex:CrewRole ;
+    ex:department "Lighting" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7899> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Lighting Supervisor" .
+
+<https://example.org/moviekg/resource/crew-role/23cf02bff2ce4f72545132481d89baec8a79d8942b93430417893bf3f997d9c5> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748688> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/267bcc452ed8dbab121efe42a82faf933012f662f1dbb8487ce5d3aca372850c> a ex:CrewRole ;
+    ex:department "Writing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12890> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Original Story" .
+
+<https://example.org/moviekg/resource/crew-role/2bd6230f86e30d19c90fc1bb88db6bfce3c9052a58d58fa5563c01b68005bc01> a ex:CrewRole ;
+    ex:department "Crew" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12890> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Supervising Animator" .
+
+<https://example.org/moviekg/resource/crew-role/2cac8f732eb71d1894f9443483a5a471e5119c1845fef1530f854b3290615e35> a ex:CrewRole ;
+    ex:department "Writing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Original Story" .
+
+<https://example.org/moviekg/resource/crew-role/2d64a1ba7b62e480842e9a38c372ae0e39147595f70aac94041cf6d80400d278> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748720> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Production Coordinator" .
+
+<https://example.org/moviekg/resource/crew-role/2f1ef044029dcf22db01daf830ed154bedcec80d75abf817e524bc2b8c29b968> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748724> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Assistant Sound Editor" .
+
+<https://example.org/moviekg/resource/crew-role/2f445805443c8ce82dd6199f910074aa7aab78bd1c245d8193db150c3e1f853d> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1336438> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Assistant Editor" .
+
+<https://example.org/moviekg/resource/crew-role/2f46f7cec09b801bcd5112f57522312cf209d506d78bbab91e1089cf2c198fcb> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/84493> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "ADR Voice Casting" .
+
+<https://example.org/moviekg/resource/crew-role/3259a66d501ae4a1df1f9a28976d23532d4f26b3dbd12f0e85ec161fd126c5c1> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1454030> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/381fe0df942da86f53a95e02eb56bb8ca23e0e0842d4eab152f61353a9f672dd> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748725> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Assistant Sound Editor" .
+
+<https://example.org/moviekg/resource/crew-role/38ed020cc191ffa51f34de3bdc5dcc2159c39c5c9f09c41e78024cd1c6d0872e> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748701> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Visual Effects" .
+
+<https://example.org/moviekg/resource/crew-role/3a6975c7be908aa192e7b5aa1b7c6c07265ec2312bcf6e3a78309ce08e4b83df> a ex:CrewRole ;
+    ex:department "Crew" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1629419> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Post Production Supervisor" .
+
+<https://example.org/moviekg/resource/crew-role/3bf6470bffddf0289475e9a2885b56ae1031fb5978095b8a24a3dff5f1e2d0b8> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7885> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Music" .
+
+<https://example.org/moviekg/resource/crew-role/3cf23d9846fe9082a5d786c5b628b4e6b9320071abe808201b00e8a5772fbfc1> a ex:CrewRole ;
+    ex:department "Writing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Screenplay" .
+
+<https://example.org/moviekg/resource/crew-role/3d1e929cc364bb7853fdeb87311ddac7bd87d12dec477ce43d0abe050028b3bd> a ex:CrewRole ;
+    ex:department "Writing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12893> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Screenplay" .
+
+<https://example.org/moviekg/resource/crew-role/4060a0a615dcc3149a58e882da02a5caf7457fc4c89524f80568d03290ede775> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7892> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/454ef843f8ff597b668d25289ec0b78031ce9d9d7c0e5bc603eaad3d71dd5bce> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1453514> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/4ff265430a5043fd676627c6e782f16c5e51c91e5036c90ee8980f8cb5615908> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1414182> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "ADR Editor" .
+
+<https://example.org/moviekg/resource/crew-role/50bc593ca78dccf21ac0adb44d2366bfd1ab7fe1f55c837c6cba7b32fe7a0a19> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12915> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "CG Painter" .
+
+<https://example.org/moviekg/resource/crew-role/515136cad38f339db347afed18baadaf27f80cf2637a8d2228d6b9377bf5eb00> a ex:CrewRole ;
+    ex:department "Directing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748709> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Layout" .
+
+<https://example.org/moviekg/resource/crew-role/522f354d94285643a849561aa42a7cfb603148740a72b0a63ed531426ff5a85b> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1414177> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Assistant Sound Editor" .
+
+<https://example.org/moviekg/resource/crew-role/59b5b4b5c2a79b0fb88273a43cacaa1d0895cc7dbf9233f84cbd27c543f3be9c> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8017> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/5deb80d3d249964671cd1901e15f1c3894b58283f7d79e029105bd61f852eed8> a ex:CrewRole ;
+    ex:department "Directing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748707> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Layout" .
+
+<https://example.org/moviekg/resource/crew-role/5e0513f1e26ec16d5b78a8d0fe4f524ba511c4f67acc07d4a33c275ae1e3bd25> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1454034> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/5f8a8fdac12bb2456d9a7a6e045311ad51b80b4d9d8275c6a6c02a524a7cc595> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8050> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/5fc0296da8db8cedbf8e6152968bcfbca34b64d38a72a2520f7155c2eee10168> a ex:CrewRole ;
+    ex:department "Art" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7883> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Art Direction" .
+
+<https://example.org/moviekg/resource/crew-role/61e90c933d312b585f125e8fe9d415a70dd749278faea52e8f1da67567ad97d1> a ex:CrewRole ;
+    ex:department "Art" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748711> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Set Dresser" .
+
+<https://example.org/moviekg/resource/crew-role/63406c95ee789fa067ae156d10c186c73dc9aba3f571f02b759d22e23f36c641> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748684> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/659024e9c12ecbfa1025d31a5f9b6cd317a5a7ae524576ecb9740dcaf1f64908> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748698> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Visual Effects" .
+
+<https://example.org/moviekg/resource/crew-role/67a5a14987a7312812002f8a07aa23ddeb9857bd39574de50d04e6f2dc53552a> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7902> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Casting Consultant" .
+
+<https://example.org/moviekg/resource/crew-role/6d6e4d6353fbc2900345afc5bc70bd352b65fbe8892b1a1886cb6e6f4fa4b13d> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1184140> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/6e18ec1902d1f473e06f10c7d818f9a6aeab2cc27ba06d91f5e23c2acc1d0bd6> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7893> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation Director" .
+
+<https://example.org/moviekg/resource/crew-role/70083a7cc5847e146cd56c762098b1a280f60b632ae3f8cdef68fe9db5806a80> a ex:CrewRole ;
+    ex:department "Crew" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1468014> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Unit Publicist" .
+
+<https://example.org/moviekg/resource/crew-role/76f193db10b3b46d51742ff9dadf1eb11eb018c68fd8e937c23c295a0b91bb4a> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8025> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/7a00c9de63701a638810f4b0f1b2db57431344e325ec33e6d595beac0c73af24> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12897> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Executive Producer" .
+
+<https://example.org/moviekg/resource/crew-role/7c2f442b82104dae5fca782846366905947888f5b447d63705268321cd5c2ddc> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8276> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Supervising Sound Editor" .
+
+<https://example.org/moviekg/resource/crew-role/7ce801e7b3da212b287ba5356838cd784535499c103fc830d8cb832047aca90f> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12895> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Executive Producer" .
+
+<https://example.org/moviekg/resource/crew-role/7e7ef33df792dbbd52428865d5693432373726e167e8eca37fb82ed025edcc54> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7918> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Character Designer" .
+
+<https://example.org/moviekg/resource/crew-role/81d1f5710bbfd91dbfd6510366ad9b537efab9e57d605fdfbff7b0459273f693> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1425978> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Sound Re-Recording Mixer" .
+
+<https://example.org/moviekg/resource/crew-role/833fff775f057c35053f1cd42c2798096abe55b06af82f4fc5c2d356611ec199> a ex:CrewRole ;
+    ex:department "Art" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748710> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Set Dresser" .
+
+<https://example.org/moviekg/resource/crew-role/837d58da9a37c3e2d3efd48ba563a4c0b7616c4cafb003f0c5c3a9efbbdc2f44> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7885> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Orchestrator" .
+
+<https://example.org/moviekg/resource/crew-role/85279742d76265ddd792b0541291049b23b76ec6452effa2424c1bbe3a0766b8> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1429549> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Color Timer" .
+
+<https://example.org/moviekg/resource/crew-role/8793f92d83a4401cbd67f7201c12e439daf84920bd68198156f9101ccece190d> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/2216> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Sound Re-Recording Mixer" .
+
+<https://example.org/moviekg/resource/crew-role/8bf89996f597d0e453e62fb5e0aeef3c0c4b26be8eab07e10566b7a37a64b770> a ex:CrewRole ;
+    ex:department "Lighting" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12912> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Lighting Supervisor" .
+
+<https://example.org/moviekg/resource/crew-role/8cb3250c2ebad83c84b3392a45eff1cfdab5028c69b601468c6705af034f28d2> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12896> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Producer" .
+
+<https://example.org/moviekg/resource/crew-role/8ef32f04a56cfceb1327fe1d1b1ba33eb8624ce6d6fe5c437967e50747804369> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Editor" .
+
+<https://example.org/moviekg/resource/crew-role/91a6f2d6d3ef8128d9bf3d0986ea6cce47ff3fb6cb0fb601f72ccb3c1e6e4e6b> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8067> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Assistant Sound Editor" .
+
+<https://example.org/moviekg/resource/crew-role/94b1662d7334edac69d6eef75098c5f2a21448d86e61e43de9534d3b79129efb> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1176752> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Character Designer" .
+
+<https://example.org/moviekg/resource/crew-role/95f5c7c44e1b19401824a2077f7acbd89b73a167f31d3f7babdf12168fcadba9> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1168870> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Editor" .
+
+<https://example.org/moviekg/resource/crew-role/966c9f1237dd37d392582c67fbf801a62d90783cef5cffd7e96b69c960a7aec8> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/587314> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/9eaa563d816bb52b4a6baf6018fde40793093511428d9c4ac5da8afdd6d3398a> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748706> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Character Designer" .
+
+<https://example.org/moviekg/resource/crew-role/a0e50cf2413ae9aa6bf0e94427c4d5ffbe953de73931c106e5a45c88683d5e1b> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8049> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/a62cc3be1e1fce16eb9ec5fd046d3784547e10ac78a3ce13c8f47f2ef1837ee7> a ex:CrewRole ;
+    ex:department "Art" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1443471> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Set Dresser" .
+
+<https://example.org/moviekg/resource/crew-role/a7fc13c1cac2aad1e1259246d97fc4c8ff15579bea1cf72b186bbc1b9f27be42> a ex:CrewRole ;
+    ex:department "Directing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7879> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Director" .
+
+<https://example.org/moviekg/resource/crew-role/af8bf9a2270649d1c5e1578a990e3dc2c4c3019aa0ffdeddec1276a2d5c635aa> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748717> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Assistant Editor" .
+
+<https://example.org/moviekg/resource/crew-role/b04bd6804b07ce54aacd4664bfbd37a6d3b8b4bf5b2a0acca85a1fd77ed7707c> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1589729> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Assistant Editor" .
+
+<https://example.org/moviekg/resource/crew-role/b157f46ac4ff1e00e504624d92e0c35a2e48df580c60649bfb8bbaef421f5e48> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/4949> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Orchestrator" .
+
+<https://example.org/moviekg/resource/crew-role/b1d11f8f9f8ec79d043187c1a2a1ab24d25605b6501cb17e31ed14800bf44972> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7882> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/b1e4cdcf69bfa285c3ce33e49f3fbf13afd1061c584449ad44f283479f7c8f00> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748718> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Editorial Coordinator" .
+
+<https://example.org/moviekg/resource/crew-role/b374772e31ad5f84031aa9ecb558b7efb3c0e8355b06e2b253af861e53c8a85c> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/555795> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/b543d9fb317ba601a2e82369bfb3e7b660803342dd4f6edc7470b116a08ef6aa> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748703> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Visual Effects" .
+
+<https://example.org/moviekg/resource/crew-role/b59e918dd4883559e73455617102eb222aef76467101cc7db32473b6e373edc6> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8035> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/b79b3f46e492f7461c6481b0fc0acb1490eec2487d850f94353046b372cf09de> a ex:CrewRole ;
+    ex:department "Writing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12892> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Screenplay" .
+
+<https://example.org/moviekg/resource/crew-role/b8aea90e9d2b023549897e2423650e56a8ccdaeb9a00e278497980d991062ee0> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7885> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Songs" .
+
+<https://example.org/moviekg/resource/crew-role/bf1c820b96f6414e761b58177e284173abc96b46d8d0c31960e68916b0160115> a ex:CrewRole ;
+    ex:department "Crew" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/15894> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Sound Design Assistant" .
+
+<https://example.org/moviekg/resource/crew-role/c042efaa2eebbe26418e6611dd1ab110ca6b151ff6850f1e7b625dd6c6a5993e> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7887> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Visual Effects Supervisor" .
+
+<https://example.org/moviekg/resource/crew-role/c2a9640b47ccfde3e864b50dd138d3e8dac12d3772225f221ea21ec5f5918eb9> a ex:CrewRole ;
+    ex:department "Production" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12894> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Producer" .
+
+<https://example.org/moviekg/resource/crew-role/c3b87f3101ee3c6f90cd4f11f4e4e3a0de8d7d546262d6c1d5d8d5c7fedec5d2> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1406878> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Visual Effects" .
+
+<https://example.org/moviekg/resource/crew-role/c4fddd554f714a2a49869e141119340e6101cd7c15ffbc83692c13c1b9449d8f> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748712> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Editorial Manager" .
+
+<https://example.org/moviekg/resource/crew-role/c9aa03e2f75cee6943b588f543651fcbc03eeb13d1b68b93bf4d46c3194dbf21> a ex:CrewRole ;
+    ex:department "Art" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748705> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Sculptor" .
+
+<https://example.org/moviekg/resource/crew-role/cdc1b0974d93e649b081af93a70fc77de04cff7bad9c3d4e361bdb578d3d9ef6> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1447465> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Character Designer" .
+
+<https://example.org/moviekg/resource/crew-role/d190141b711ddbff03e437e2841bcff0899a8d792fb457e18726dcc0dfe285d0> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748689> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/d3d197154a7890aecd90ea4095f08fce18d8076d0ab356bfb5bd8bfed8f0bbe0> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/2216> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Sound Designer" .
+
+<https://example.org/moviekg/resource/crew-role/d53029a885c948037efd774fdce9dec38a466a8ba7e38882b8f916f0a9db861c> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1426773> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/d6b6bf249e60f009a831fc714bac736174336c91ede1e7f2182cc7e5f319ff46> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/78009> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/d6ba4f6b216cc179a76914d711e92ab1ecef6b2f8acd538aa035e35aceacf9df> a ex:CrewRole ;
+    ex:department "Writing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12891> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Screenplay" .
+
+<https://example.org/moviekg/resource/crew-role/d703709626cc0581c7642b84e834f11245086df33b198496efeddfdeb04f459b> a ex:CrewRole ;
+    ex:department "Editing" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1739962> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Negative Cutter" .
+
+<https://example.org/moviekg/resource/crew-role/d936fe810c5e4c436478913d508998e78d75a4991d61126540f0f5cfb4147bf6> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12905> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation Director" .
+
+<https://example.org/moviekg/resource/crew-role/dbf93650abff1c8d816c5b6868346b2a20c9959f0213ea3079d4b81eb26327ef> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7889> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Character Designer" .
+
+<https://example.org/moviekg/resource/crew-role/dd77d04483d264171353433c03cbcdcd36a2a05c02ba97808ec3bd4ebb1eb5b9> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8044> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/ddf147c75a1bdd6b615545910eb5aabbad937d18ffb149752ddbdc4087dd9d03> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/12915> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Character Designer" .
+
+<https://example.org/moviekg/resource/crew-role/dff079942a8f04c270fb6f3e9d5f7a17b6ffa9d2dcfe360ab7147d14c0b2d393> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7949> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "CG Painter" .
+
+<https://example.org/moviekg/resource/crew-role/e1ac2791649da7d97e2fa038086b3807528e61f810581674a89b35ad5bbb9128> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748683> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/efb8711ffc468ae8f84d30860cf93244c50a405aeebff07af856dfd637a6da37> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1088034> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Character Designer" .
+
+<https://example.org/moviekg/resource/crew-role/f353443b8f9378360c4de7d4a943c0eb920b5497a80981763a7b50300b66945d> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1509559> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/f45ed1c2c1fa8e270c5423f99d9df57bb5ef5a97e990186f2a32f44ffa31c3c0> a ex:CrewRole ;
+    ex:department "Sound" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7069> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Sound Effects Editor" .
+
+<https://example.org/moviekg/resource/crew-role/f72a6a59116951f65b91e53170057392baeafd7957ef52358720b7bb708a9b7b> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/8029> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/fedce5c1c35d0053d3548c72f4a2a9f33e18ab2b6c657ab787f217b110db6cd3> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/7918> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/crew-role/ffb41312bf6ca465c9d05ad58c0ebf69ecd9f8c8cfd194aff8ad4baff80f9701> a ex:CrewRole ;
+    ex:department "Visual Effects" ;
+    ex:heldBy <https://example.org/moviekg/resource/person/1748691> ;
+    ex:inMovie <https://example.org/moviekg/resource/movie/862> ;
+    ex:job "Animation" .
+
+<https://example.org/moviekg/resource/company/3> a ex:Company ;
+    rdfs:label "Pixar Animation Studios" .
+
+<https://example.org/moviekg/resource/country/US> a ex:Country ;
+    rdfs:label "United States of America" .
+
+<https://example.org/moviekg/resource/genre/10751> a ex:Genre ;
+    rdfs:label "Family" .
+
+<https://example.org/moviekg/resource/genre/16> a ex:Genre ;
+    rdfs:label "Animation" .
+
+<https://example.org/moviekg/resource/genre/35> a ex:Genre ;
+    rdfs:label "Comedy" .
+
+<https://example.org/moviekg/resource/keyword/165503> a ex:Keyword ;
+    rdfs:label "boy next door" .
+
+<https://example.org/moviekg/resource/keyword/170722> a ex:Keyword ;
+    rdfs:label "new toy" .
+
+<https://example.org/moviekg/resource/keyword/187065> a ex:Keyword ;
+    rdfs:label "toy comes to life" .
+
+<https://example.org/moviekg/resource/keyword/4290> a ex:Keyword ;
+    rdfs:label "toy" .
+
+<https://example.org/moviekg/resource/keyword/5202> a ex:Keyword ;
+    rdfs:label "boy" .
+
+<https://example.org/moviekg/resource/keyword/6054> a ex:Keyword ;
+    rdfs:label "friendship" .
+
+<https://example.org/moviekg/resource/keyword/931> a ex:Keyword ;
+    rdfs:label "jealousy" .
+
+<https://example.org/moviekg/resource/keyword/9713> a ex:Keyword ;
+    rdfs:label "friends" .
+
+<https://example.org/moviekg/resource/keyword/9823> a ex:Keyword ;
+    rdfs:label "rivalry" .
+
+<https://example.org/moviekg/resource/language/en> a ex:Language ;
+    rdfs:label "English" .
+
+<https://example.org/moviekg/resource/person/1088034> a ex:Person ;
+    rdfs:label "Tom Holloway" .
+
+<https://example.org/moviekg/resource/person/1116442> a ex:Person ;
+    rdfs:label "John Morris" .
+
+<https://example.org/moviekg/resource/person/1168870> a ex:Person ;
+    rdfs:label "Robert Gordon" .
+
+<https://example.org/moviekg/resource/person/1176752> a ex:Person ;
+    rdfs:label "Dan Haskett" .
+
+<https://example.org/moviekg/resource/person/1184140> a ex:Person ;
+    rdfs:label "Steve Rabatich" .
+
+<https://example.org/moviekg/resource/person/12133> a ex:Person ;
+    rdfs:label "Laurie Metcalf" .
+
+<https://example.org/moviekg/resource/person/12891> a ex:Person ;
+    rdfs:label "Joss Whedon" .
+
+<https://example.org/moviekg/resource/person/12892> a ex:Person ;
+    rdfs:label "Joel Cohen" .
+
+<https://example.org/moviekg/resource/person/12893> a ex:Person ;
+    rdfs:label "Alec Sokolow" .
+
+<https://example.org/moviekg/resource/person/12894> a ex:Person ;
+    rdfs:label "Bonnie Arnold" .
+
+<https://example.org/moviekg/resource/person/12895> a ex:Person ;
+    rdfs:label "Ed Catmull" .
+
+<https://example.org/moviekg/resource/person/12896> a ex:Person ;
+    rdfs:label "Ralph Guggenheim" .
+
+<https://example.org/moviekg/resource/person/12897> a ex:Person ;
+    rdfs:label "Steve Jobs" .
+
+<https://example.org/moviekg/resource/person/12898> a ex:Person ;
+    rdfs:label "Tim Allen" .
+
+<https://example.org/moviekg/resource/person/12899> a ex:Person ;
+    rdfs:label "Jim Varney" .
+
+<https://example.org/moviekg/resource/person/12900> a ex:Person ;
+    rdfs:label "Wallace Shawn" .
+
+<https://example.org/moviekg/resource/person/12901> a ex:Person ;
+    rdfs:label "Erik von Detten" .
+
+<https://example.org/moviekg/resource/person/12903> a ex:Person ;
+    rdfs:label "Sarah Freeman" .
+
+<https://example.org/moviekg/resource/person/12905> a ex:Person ;
+    rdfs:label "Ash Brannon" .
+
+<https://example.org/moviekg/resource/person/12909> a ex:Person ;
+    rdfs:label "Karen Robert Jackson" .
+
+<https://example.org/moviekg/resource/person/12912> a ex:Person ;
+    rdfs:label "Sharon Calahan" .
+
+<https://example.org/moviekg/resource/person/1336438> a ex:Person ;
+    rdfs:label "Dana Mulligan" .
+
+<https://example.org/moviekg/resource/person/1372885> a ex:Person ;
+    rdfs:label "James Flamberg" .
+
+<https://example.org/moviekg/resource/person/1406878> a ex:Person ;
+    rdfs:label "Mark Thomas Henne" .
+
+<https://example.org/moviekg/resource/person/1414177> a ex:Person ;
+    rdfs:label "J.R. Grubbs" .
+
+<https://example.org/moviekg/resource/person/1414182> a ex:Person ;
+    rdfs:label "Marilyn McCoppen" .
+
+<https://example.org/moviekg/resource/person/1425978> a ex:Person ;
+    rdfs:label "Gary Summers" .
+
+<https://example.org/moviekg/resource/person/1426773> a ex:Person ;
+    rdfs:label "Hal T. Hickel" .
+
+<https://example.org/moviekg/resource/person/1429549> a ex:Person ;
+    rdfs:label "Dale E. Grahn" .
+
+<https://example.org/moviekg/resource/person/1443471> a ex:Person ;
+    rdfs:label "Sonoko Konishi" .
+
+<https://example.org/moviekg/resource/person/1447465> a ex:Person ;
+    rdfs:label "Jean Gillmore" .
+
+<https://example.org/moviekg/resource/person/1453514> a ex:Person ;
+    rdfs:label "Kim Blanchette" .
+
+<https://example.org/moviekg/resource/person/1454030> a ex:Person ;
+    rdfs:label "Angie Glocka" .
+
+<https://example.org/moviekg/resource/person/1454034> a ex:Person ;
+    rdfs:label "Ken Willard" .
+
+<https://example.org/moviekg/resource/person/1458006> a ex:Person ;
+    rdfs:label "Susan Bradley" .
+
+<https://example.org/moviekg/resource/person/1468014> a ex:Person ;
+    rdfs:label "Lauren Beth Strogoff" .
+
+<https://example.org/moviekg/resource/person/1509559> a ex:Person ;
+    rdfs:label "Steve Segal" .
+
+<https://example.org/moviekg/resource/person/1552883> a ex:Person ;
+    rdfs:label "Mary Helen Leasman" .
+
+<https://example.org/moviekg/resource/person/15894> a ex:Person ;
+    rdfs:label "Tom Myers" .
+
+<https://example.org/moviekg/resource/person/1589729> a ex:Person ;
+    rdfs:label "Robin Lee" .
+
+<https://example.org/moviekg/resource/person/1629419> a ex:Person ;
+    rdfs:label "Patsy Bouge" .
+
+<https://example.org/moviekg/resource/person/1739962> a ex:Person ;
+    rdfs:label "Mary Beth Smith" .
+
+<https://example.org/moviekg/resource/person/1748513> a ex:Person ;
+    rdfs:label "Rick Mackay" .
+
+<https://example.org/moviekg/resource/person/1748557> a ex:Person ;
+    rdfs:label "William Reeves" .
+
+<https://example.org/moviekg/resource/person/1748682> a ex:Person ;
+    rdfs:label "Davey Crockett Feiten" .
+
+<https://example.org/moviekg/resource/person/1748683> a ex:Person ;
+    rdfs:label "Rex Grignon" .
+
+<https://example.org/moviekg/resource/person/1748684> a ex:Person ;
+    rdfs:label "Tom K. Gurney" .
+
+<https://example.org/moviekg/resource/person/1748688> a ex:Person ;
+    rdfs:label "Anthony B. LaMolinara" .
+
+<https://example.org/moviekg/resource/person/1748689> a ex:Person ;
+    rdfs:label "Les Major" .
+
+<https://example.org/moviekg/resource/person/1748691> a ex:Person ;
+    rdfs:label "Doug Sheppeck" .
+
+<https://example.org/moviekg/resource/person/1748698> a ex:Person ;
+    rdfs:label "Oren Jacob" .
+
+<https://example.org/moviekg/resource/person/1748699> a ex:Person ;
+    rdfs:label "Darwyn Peachey" .
+
+<https://example.org/moviekg/resource/person/1748701> a ex:Person ;
+    rdfs:label "Mitch Prater" .
+
+<https://example.org/moviekg/resource/person/1748703> a ex:Person ;
+    rdfs:label "Brian M. Rosen" .
+
+<https://example.org/moviekg/resource/person/1748705> a ex:Person ;
+    rdfs:label "Shelley Daniels Lekven" .
+
+<https://example.org/moviekg/resource/person/1748706> a ex:Person ;
+    rdfs:label "Steve Johnson" .
+
+<https://example.org/moviekg/resource/person/1748707> a ex:Person ;
+    rdfs:label "Roman Figun" .
+
+<https://example.org/moviekg/resource/person/1748709> a ex:Person ;
+    rdfs:label "Desirée Mourad" .
+
+<https://example.org/moviekg/resource/person/1748710> a ex:Person ;
+    rdfs:label "Kelly O'Connell" .
+
+<https://example.org/moviekg/resource/person/1748711> a ex:Person ;
+    rdfs:label "Ann M. Rockwell" .
+
+<https://example.org/moviekg/resource/person/1748712> a ex:Person ;
+    rdfs:label "Julie M. McDonald" .
+
+<https://example.org/moviekg/resource/person/1748716> a ex:Person ;
+    rdfs:label "Tom Freeman" .
+
+<https://example.org/moviekg/resource/person/1748717> a ex:Person ;
+    rdfs:label "Ada Cochavi" .
+
+<https://example.org/moviekg/resource/person/1748718> a ex:Person ;
+    rdfs:label "Deirdre Morrison" .
+
+<https://example.org/moviekg/resource/person/1748719> a ex:Person ;
+    rdfs:label "Lori Lombardo" .
+
+<https://example.org/moviekg/resource/person/1748720> a ex:Person ;
+    rdfs:label "Ellen Devine" .
+
+<https://example.org/moviekg/resource/person/1748724> a ex:Person ;
+    rdfs:label "Susan Sanford" .
+
+<https://example.org/moviekg/resource/person/1748725> a ex:Person ;
+    rdfs:label "Susan Popovic" .
+
+<https://example.org/moviekg/resource/person/31> a ex:Person ;
+    rdfs:label "Tom Hanks" .
+
+<https://example.org/moviekg/resource/person/37221> a ex:Person ;
+    rdfs:label "Penn Jillette" .
+
+<https://example.org/moviekg/resource/person/4949> a ex:Person ;
+    rdfs:label "Don Davis" .
+
+<https://example.org/moviekg/resource/person/555795> a ex:Person ;
+    rdfs:label "Mark Oftedal" .
+
+<https://example.org/moviekg/resource/person/587314> a ex:Person ;
+    rdfs:label "Guionne Leroy" .
+
+<https://example.org/moviekg/resource/person/7069> a ex:Person ;
+    rdfs:label "Pat Jackson" .
+
+<https://example.org/moviekg/resource/person/7167> a ex:Person ;
+    rdfs:label "Don Rickles" .
+
+<https://example.org/moviekg/resource/person/78009> a ex:Person ;
+    rdfs:label "Colin Brady" .
+
+<https://example.org/moviekg/resource/person/7882> a ex:Person ;
+    rdfs:label "Jeff Pidgeon" .
+
+<https://example.org/moviekg/resource/person/7883> a ex:Person ;
+    rdfs:label "Ralph Eggleston" .
+
+<https://example.org/moviekg/resource/person/7887> a ex:Person ;
+    rdfs:label "Thomas Porter" .
+
+<https://example.org/moviekg/resource/person/7889> a ex:Person ;
+    rdfs:label "Bob Pauley" .
+
+<https://example.org/moviekg/resource/person/7892> a ex:Person ;
+    rdfs:label "Glenn McQueen" .
+
+<https://example.org/moviekg/resource/person/7893> a ex:Person ;
+    rdfs:label "Rich Quade" .
+
+<https://example.org/moviekg/resource/person/7899> a ex:Person ;
+    rdfs:label "Galyn Susman" .
+
+<https://example.org/moviekg/resource/person/7902> a ex:Person ;
+    rdfs:label "Ruth Lambert" .
+
+<https://example.org/moviekg/resource/person/7907> a ex:Person ;
+    rdfs:label "John Ratzenberger" .
+
+<https://example.org/moviekg/resource/person/7911> a ex:Person ;
+    rdfs:label "Joe Ranft" .
+
+<https://example.org/moviekg/resource/person/7949> a ex:Person ;
+    rdfs:label "Robin Cooper" .
+
+<https://example.org/moviekg/resource/person/7961> a ex:Person ;
+    rdfs:label "Norm DeCarlo" .
+
+<https://example.org/moviekg/resource/person/8> a ex:Person ;
+    rdfs:label "Lee Unkrich" .
+
+<https://example.org/moviekg/resource/person/8010> a ex:Person ;
+    rdfs:label "Doug Sweetland" .
+
+<https://example.org/moviekg/resource/person/8017> a ex:Person ;
+    rdfs:label "Jeff Pratt" .
+
+<https://example.org/moviekg/resource/person/8025> a ex:Person ;
+    rdfs:label "Michael Berenstein" .
+
+<https://example.org/moviekg/resource/person/8029> a ex:Person ;
+    rdfs:label "Jimmy Hayward" .
+
+<https://example.org/moviekg/resource/person/8035> a ex:Person ;
+    rdfs:label "Karen Kiser" .
+
+<https://example.org/moviekg/resource/person/8044> a ex:Person ;
+    rdfs:label "David Tart" .
+
+<https://example.org/moviekg/resource/person/8049> a ex:Person ;
+    rdfs:label "Roger Rose" .
+
+<https://example.org/moviekg/resource/person/8050> a ex:Person ;
+    rdfs:label "Alan Sperling" .
+
+<https://example.org/moviekg/resource/person/8067> a ex:Person ;
+    rdfs:label "Dan Engstrom" .
+
+<https://example.org/moviekg/resource/person/8276> a ex:Person ;
+    rdfs:label "Tim Holland" .
+
+<https://example.org/moviekg/resource/person/84493> a ex:Person ;
+    rdfs:label "Mickie McGowan" .
+
+<https://example.org/moviekg/resource/person/8655> a ex:Person ;
+    rdfs:label "R. Lee Ermey" .
+
+<https://example.org/moviekg/resource/person/8873> a ex:Person ;
+    rdfs:label "Annie Potts" .
+
+<https://example.org/moviekg/resource/person/953331> a ex:Person ;
+    rdfs:label "Chris Montan" .
+
+<https://example.org/moviekg/resource/person/12890> a ex:Person ;
+    rdfs:label "Pete Docter" .
+
+<https://example.org/moviekg/resource/person/12915> a ex:Person ;
+    rdfs:label "William Cone" .
+
+<https://example.org/moviekg/resource/person/2216> a ex:Person ;
+    rdfs:label "Gary Rydstrom" .
+
+<https://example.org/moviekg/resource/person/7879> a ex:Person ;
+    rdfs:label "John Lasseter" .
+
+<https://example.org/moviekg/resource/person/7918> a ex:Person ;
+    rdfs:label "Bud Luckey" .
+
+<https://example.org/moviekg/resource/person/7> a ex:Person ;
+    rdfs:label "Andrew Stanton" .
+
+<https://example.org/moviekg/resource/person/7885> a ex:Person ;
+    rdfs:label "Randy Newman" .
+
+<https://example.org/moviekg/resource/movie/862> a ex:Movie ;
+    rdfs:label "Toy Story" ;
+    ex:hasGenre <https://example.org/moviekg/resource/genre/10751>,
+        <https://example.org/moviekg/resource/genre/16>,
+        <https://example.org/moviekg/resource/genre/35> ;
+    ex:hasKeyword <https://example.org/moviekg/resource/keyword/165503>,
+        <https://example.org/moviekg/resource/keyword/170722>,
+        <https://example.org/moviekg/resource/keyword/187065>,
+        <https://example.org/moviekg/resource/keyword/4290>,
+        <https://example.org/moviekg/resource/keyword/5202>,
+        <https://example.org/moviekg/resource/keyword/6054>,
+        <https://example.org/moviekg/resource/keyword/931>,
+        <https://example.org/moviekg/resource/keyword/9713>,
+        <https://example.org/moviekg/resource/keyword/9823> ;
+    ex:imdbId "tt0114709"^^xsd:string ;
+    ex:needsSourceReview false ;
+    ex:originalTitle "Toy Story"^^xsd:string ;
+    ex:overview "Led by Woody, Andy's toys live happily in his room until Andy's birthday brings Buzz Lightyear onto the scene. Afraid of losing his place in Andy's heart, Woody plots against Buzz. But when circumstances separate Buzz and Woody from their owner, the duo eventually learns to put aside their differences."^^xsd:string ;
+    ex:producedBy <https://example.org/moviekg/resource/company/3> ;
+    ex:productionCountry <https://example.org/moviekg/resource/country/US> ;
+    ex:releaseDate "1995-10-30"^^xsd:date ;
+    ex:runtimeMinutes 81.0 ;
+    ex:spokenLanguage <https://example.org/moviekg/resource/language/en> ;
+    ex:titleSource "title"^^xsd:string .
+

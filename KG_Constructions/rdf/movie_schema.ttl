@@ -1,0 +1,122 @@
+@prefix ex: <https://example.org/moviekg/ontology/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ActingRole a rdfs:Class ;
+    rdfs:label "ActingRole" ;
+    rdfs:subClassOf ex:Role .
+
+ex:Company a rdfs:Class ;
+    rdfs:label "Company" .
+
+ex:Country a rdfs:Class ;
+    rdfs:label "Country" .
+
+ex:CrewRole a rdfs:Class ;
+    rdfs:label "CrewRole" ;
+    rdfs:subClassOf ex:Role .
+
+ex:Genre a rdfs:Class ;
+    rdfs:label "Genre" .
+
+ex:Keyword a rdfs:Class ;
+    rdfs:label "Keyword" .
+
+ex:Language a rdfs:Class ;
+    rdfs:label "Language" .
+
+ex:Movie a rdfs:Class ;
+    rdfs:label "Movie" .
+
+ex:Person a rdfs:Class ;
+    rdfs:label "Person" .
+
+ex:Role a rdfs:Class ;
+    rdfs:label "Role" .
+
+ex:characterName a rdf:Property ;
+    rdfs:label "characterName" ;
+    rdfs:domain ex:ActingRole ;
+    rdfs:range xsd:string .
+
+ex:department a rdf:Property ;
+    rdfs:label "department" ;
+    rdfs:domain ex:CrewRole ;
+    rdfs:range xsd:string .
+
+ex:hasGenre a rdf:Property ;
+    rdfs:label "hasGenre" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Genre .
+
+ex:hasKeyword a rdf:Property ;
+    rdfs:label "hasKeyword" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Keyword .
+
+ex:heldBy a rdf:Property ;
+    rdfs:label "heldBy" ;
+    rdfs:domain ex:Role ;
+    rdfs:range ex:Person .
+
+ex:imdbId a rdf:Property ;
+    rdfs:label "imdbId" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:string .
+
+ex:inMovie a rdf:Property ;
+    rdfs:label "inMovie" ;
+    rdfs:domain ex:Role ;
+    rdfs:range ex:Movie .
+
+ex:job a rdf:Property ;
+    rdfs:label "job" ;
+    rdfs:domain ex:CrewRole ;
+    rdfs:range xsd:string .
+
+ex:needsSourceReview a rdf:Property ;
+    rdfs:label "needsSourceReview" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:boolean .
+
+ex:originalTitle a rdf:Property ;
+    rdfs:label "originalTitle" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:string .
+
+ex:overview a rdf:Property ;
+    rdfs:label "overview" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:string .
+
+ex:producedBy a rdf:Property ;
+    rdfs:label "producedBy" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Company .
+
+ex:productionCountry a rdf:Property ;
+    rdfs:label "productionCountry" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Country .
+
+ex:releaseDate a rdf:Property ;
+    rdfs:label "releaseDate" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:date .
+
+ex:runtimeMinutes a rdf:Property ;
+    rdfs:label "runtimeMinutes" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:decimal .
+
+ex:spokenLanguage a rdf:Property ;
+    rdfs:label "spokenLanguage" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range ex:Language .
+
+ex:titleSource a rdf:Property ;
+    rdfs:label "titleSource" ;
+    rdfs:domain ex:Movie ;
+    rdfs:range xsd:string .
+
