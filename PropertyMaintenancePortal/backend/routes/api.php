@@ -4,6 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MaintenanceRequestController;
 use App\Http\Controllers\TenantInvitationController;
+use App\Http\Controllers\ManagerTechnicianController;
+use App\Http\Controllers\TechnicianInvitationController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -52,12 +54,40 @@ Route::post('/manager/tenant-invitations', [TenantInvitationController::class, '
 Route::get('/manager/units', [TenantInvitationController::class, 'units'])
     ->middleware('auth:sanctum');
 
+Route::get('/manager/technicians', [ManagerTechnicianController::class, 'index'])
+    ->middleware('auth:sanctum');
+
+Route::get('/manager/properties', [ManagerTechnicianController::class, 'properties'])
+    ->middleware('auth:sanctum');
+
 Route::post('/tenant-invitations/accept', [TenantInvitationController::class, 'accept',])
     ->middleware('throttle:10,1');
 
 Route::get('/manager/tenant-invitations', [TenantInvitationController::class, 'index'])
     ->middleware('auth:sanctum');
 
+Route::post(
+    '/manager/technician-invitations',
+    [TechnicianInvitationController::class, 'store']
+)->middleware('auth:sanctum');
+
+Route::post('/technician-invitations/accept', [
+    TechnicianInvitationController::class, 'accept',
+])->middleware('throttle:10,1');
+
+Route::get(
+    '/manager/technician-invitations',
+    [TechnicianInvitationController::class, 'index']
+)->middleware('auth:sanctum');
+
+Route::post(
+    '/manager/technician-invitations/{invitationId}/revoke',
+    [TechnicianInvitationController::class, 'revoke'])
+    ->whereNumber('invitationId')
+    ->middleware('auth:sanctum');
+
 Route::post('/manager/tenant-invitations/{invitationId}/revoke', [TenantInvitationController::class, 'revoke'])
     ->whereNumber('invitationId')
     ->middleware('auth:sanctum');
+
+

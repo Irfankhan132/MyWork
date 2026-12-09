@@ -50,14 +50,30 @@ export default function App() {
   const [error, setError] = useState('')
   const [isManager, setIsManager] = useState(false)
   const [isTechnician, setIsTechnician] = useState(false)
-  const [invitationToken, setInvitationToken] = useState(() =>
-    new URLSearchParams(window.location.hash.slice(1)).get('tenant-invite'),
-  )
+  
+
+  const [signupInvitation, setSignupInvitation] = useState(() => {
+    const params = new URLSearchParams(window.location.hash.slice(1))
+    const technicianToken = params.get('technician-invite')
+
+    if (technicianToken) {
+      return { type: 'technician', token: technicianToken }
+    }
+
+    const tenantToken = params.get('tenant-invite')
+    return tenantToken ? { type: 'tenant', token: tenantToken } : null
+  })
+
+  
   const [invitationAccepted, setInvitationAccepted] = useState(false)
   const [inviteUnits, setInviteUnits] = useState(null)
   const [invitationLink, setInvitationLink] = useState('')
   const [inviteCopied, setInviteCopied] = useState(false)
   const [invitations, setInvitations] = useState(null)
+  const [technicianInviteProperties, setTechnicianInviteProperties] = useState(null)
+  const [technicianInvitationLink, setTechnicianInvitationLink] = useState('')
+  const [technicianInvitations, setTechnicianInvitations] = useState(null)
+  const [technicianLinkCopied, setTechnicianLinkCopied] = useState(false)
 
 
   async function loadRequests() {
@@ -134,6 +150,10 @@ export default function App() {
       setIsManager(false)
       setIsTechnician(false)
       setInvitations(null)
+      setTechnicianInviteProperties(null)
+      setTechnicianInvitationLink('')
+      setTechnicianLinkCopied(false)
+      setTechnicianInvitations(null)
     })
   }
 
@@ -216,11 +236,12 @@ export default function App() {
   function acceptInvitation(event) {
     event.preventDefault()
     const fields = Object.fromEntries(new FormData(event.currentTarget))
+    const { type, token } = signupInvitation
 
     return run(async () => {
-      await postWithCsrf('/api/tenant-invitations/accept', {
+      await postWithCsrf(`/api/${type}-invitations/accept`, {
         ...fields,
-        token: invitationToken,
+        token,
       })
 
       window.history.replaceState(
@@ -228,7 +249,7 @@ export default function App() {
         '',
         window.location.pathname + window.location.search,
       )
-      setInvitationToken(null)
+      setSignupInvitation(null)
       setInvitationAccepted(true)
     })
   }
@@ -263,6 +284,37 @@ export default function App() {
 
     const { data } = await response.json()
     setInvitations(data)
+  }
+
+  async function loadTechnicianInvitations() {
+    const response = await fetch('/api/manager/technician-invitations', {
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+    })
+
+    if (!response.ok) {
+      throw new Error(
+        `Could not load technician invitations (HTTP ${response.status}).`,
+      )
+    }
+
+    const { data } = await response.json()
+    setTechnicianInvitations(data)
+  }
+
+  function revokeTechnicianInvitation(invitation) {
+    const confirmed = window.confirm(
+      `Revoke the technician invitation for ${invitation.email} at ${invitation.property_name}?`,
+    )
+
+    if (!confirmed) return
+
+    return run(async () => {
+      await postWithCsrf(
+        `/api/manager/technician-invitations/${invitation.id}/revoke`,
+      )
+      await loadTechnicianInvitations()
+    })
   }
 
   function createInvitation(event) {
@@ -318,10 +370,63 @@ export default function App() {
   }
 
 
-  if (invitationToken) {
+  function openTechnicianInviteForm() {
+    return run(async () => {
+      const response = await fetch('/api/manager/properties', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+      })
+
+      if (!response.ok) {
+        throw new Error(`Could not load properties (HTTP ${response.status}).`)
+      }
+
+      const { data } = await response.json()
+      setTechnicianInviteProperties(data)
+    })
+  }
+
+  function createTechnicianInvitation(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const fields = new FormData(form)
+
+    return run(async () => {
+      setTechnicianInvitationLink('')
+      setTechnicianLinkCopied(false)
+
+      const result = await postWithCsrf('/api/manager/technician-invitations', {
+        property_id: Number(fields.get('property_id')),
+        email: fields.get('email').trim(),
+      })
+
+      if (!result?.invitation_path) {
+        throw new Error('The server did not return a technician invitation link.')
+      }
+
+      setTechnicianInvitationLink(
+        new URL(result.invitation_path, window.location.origin).href,
+      )
+      form.reset()
+      await loadTechnicianInvitations()
+    })
+  }
+
+  function copyTechnicianInvitationLink() {
+    return run(async () => {
+      try {
+        await navigator.clipboard.writeText(technicianInvitationLink)
+        setTechnicianLinkCopied(true)
+      } catch {
+        throw new Error('Could not copy automatically. Select and copy the link manually.')
+      }
+    })
+  }
+
+  if (signupInvitation) {
     return (
       <main>
-        <h1>Accept tenant invitation</h1>
+        <h1>Accept {signupInvitation.type} invitation</h1>
         <form onSubmit={acceptInvitation}>
           <div>
             <label htmlFor="invite-name">Full name</label>
@@ -355,7 +460,7 @@ export default function App() {
           </div>
 
           <button type="submit" disabled={busy}>
-            {busy ? 'Creating account…' : 'Create tenant account'}
+            {busy ? 'Creating account…' : `Create ${signupInvitation.type} account`}
           </button>
         </form>
 
@@ -466,6 +571,114 @@ export default function App() {
                 Copy link
               </button>
               {inviteCopied && <p role="status">Invitation link copied.</p>}
+            </div>
+          )}
+        </section>
+      )}
+      
+
+
+      {signedIn && isManager && (
+        <section aria-labelledby="invite-technician-heading">
+          <h2 id="invite-technician-heading">Invite technician</h2>
+
+          {technicianInviteProperties === null ? (
+            <button type="button" disabled={busy} onClick={openTechnicianInviteForm}>
+              Invite technician
+            </button>
+          ) : technicianInviteProperties.length === 0 ? (
+            <p>You do not manage any properties.</p>
+          ) : (
+            <form onSubmit={createTechnicianInvitation}>
+              <div>
+                <label htmlFor="technician-invite-property">Property</label>
+                <select id="technician-invite-property" name="property_id" defaultValue="" required>
+                  <option value="" disabled>Choose a property</option>
+                  {technicianInviteProperties.map((property) => (
+                    <option key={property.id} value={property.id}>
+                      {property.name} (#{property.id})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="technician-invite-email">Technician email</label>
+                <input id="technician-invite-email" name="email" type="email" required />
+              </div>
+
+              <button type="submit" disabled={busy}>Generate technician link</button>
+            </form>
+          )}
+
+          {signedIn && isManager && (
+            <section aria-labelledby="technician-invitation-history-heading">
+              <h2 id="technician-invitation-history-heading"> Technician invitation history </h2>
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => run(loadTechnicianInvitations)}
+              >
+                {technicianInvitations === null
+                  ? 'Load technician invitations'
+                  : 'Refresh technician invitations'}
+              </button>
+
+              {technicianInvitations?.length === 0 && (
+                <p>No technician invitations yet.</p>
+              )}
+
+              {technicianInvitations?.length > 0 && (
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Technician email</th>
+                      <th scope="col">Property</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Expires</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {technicianInvitations.map((invitation) => (
+                      <tr key={invitation.id}>
+                        <td>{invitation.email}</td>
+                        <td>{invitation.property_name} (#{invitation.property_id})</td>
+                        <td>{invitation.status}</td>
+                        <td>{new Date(invitation.expires_at).toLocaleString()}</td>
+                        <td>
+                          {invitation.status === 'pending' && (
+                            <button
+                              type="button"
+                              disabled={busy}
+                              onClick={() => revokeTechnicianInvitation(invitation)}
+                            >
+                              Revoke
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
+          )}
+
+          {technicianInvitationLink && (
+            <div>
+              <label htmlFor="technician-invitation-link">Technician invitation link</label>
+              <input
+                id="technician-invitation-link"
+                value={technicianInvitationLink}
+                readOnly
+                onFocus={(event) => event.currentTarget.select()}
+              />
+              <button type="button" disabled={busy} onClick={copyTechnicianInvitationLink}>
+                Copy link
+              </button>
+              {technicianLinkCopied && <p role="status">Technician invitation link copied.</p>}
             </div>
           )}
         </section>

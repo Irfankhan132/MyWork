@@ -47,3 +47,19 @@ password: Khan12345678@
     "expires_at": "2026-12-09T13:17:59+00:00",
     "invitation_path": "/#tenant-invite=deaf74a0cb00c6d71467b5f845992aebe13fcbd020aff84e55d5f8354ca647b2"
 }
+
+
+{
+    "id": 1,
+    "property_id": 1,
+    "email": "technician2@example.test",
+    "expires_at": "2026-12-11T08:46:38+00:00",
+    "invitation_path": "/#technician-invite=acd51377e274b7796dc6e47a323f4ef0a36006bb157d4d7ff02ebbcbf0965e9e"
+}
+
+
+Email: technician3@example.test
+Password: Irfankhan082@
+
+Email: technician4@example.test
+Password: Javeriakhan082@
