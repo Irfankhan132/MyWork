@@ -7,12 +7,14 @@ A full-stack web application for reporting and managing maintenance issues in re
 | Role | Workflow |
 | --- | --- |
 | Tenant | Accept an invitation for a specific unit, set a password, submit a maintenance request with an optional photo, and track your own requests and repair notes. |
-| Manager | Review requests for managed properties, view or download photos, assign eligible technicians, close resolved requests, and manage tenant invitations. |
-| Technician | View assigned requests and their photos, start work, and mark requests resolved with a repair note. |
+| Manager | Review requests for managed properties, view or download photos, assign eligible technicians, close resolved requests, and manage tenant and technician invitations. |
+| Technician | Accept a property invitation, set a password, view assigned requests and their photos, start work, and mark requests resolved with a repair note. |
 
 The request lifecycle is **Submitted → Assigned → In progress → Resolved → Closed**. The history records status changes, who made them, and when. Tenant request lists are scoped to their own tenancies, including when two tenants share a unit.
 
-Managers can select a unit, create and copy a single-use invitation link, check its status, and revoke pending invitations from the dashboard. Links expire after 48 hours. The invitation history displays pending, accepted, expired, and revoked states. Revoked links are rejected during account creation.
+Managers can invite tenants to a specific unit and technicians to a managed property. They can generate and copy links in React, review both invitation histories, and revoke pending links. Invitations are single-use and expire after 48 hours. The histories show pending, accepted, expired, and revoked states. The app rejects revoked links during signup.
+
+Accepting a technician invitation creates the account and links it to the selected property in one transaction. That link makes the technician eligible for the property's maintenance assignments. The manager API also provides a read-only roster of technicians linked to managed properties.
 
 ## Tech stack and structure
 
@@ -54,7 +56,7 @@ php artisan migrate
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Laravel serves the API at `http://127.0.0.1:8000`. The demo requires a manager account, a managed property with at least one unit, and a technician linked to that property. Add a tenant through the manager's invitation flow. Use your project's seed data if available, or provision these records in the local development database.
+Laravel serves the API at `http://127.0.0.1:8000`. The demo requires a manager account, a managed property with at least one unit, and access to the manager dashboard. Invite a tenant to the unit and a technician to the property from that dashboard. Use your project's seed data if available, or provision these records in the local development database.
 
 ### 2. Start React
 
@@ -72,10 +74,10 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 
 1. **Manager:** Create a tenant invitation for a unit and copy the link.
 2. **Tenant:** Open the link in a private browser window, create an account, and submit a request. Optionally attach an image up to 2 MB.
-3. **Manager:** Refresh the maintenance queue, check the unit and attachment, and assign an eligible technician.
+3. **Manager:** Generate a technician invitation for the property. Open the link in a private window, create the technician account, then assign the submitted request to the new technician from the maintenance queue.
 4. **Technician:** Open the assigned request, start work, and mark it resolved with a repair note.
 5. **Manager:** Close the request. Review its history and confirm the tenant can see the final status.
-6. **Manager:** Create a separate test invitation and revoke it from **Invitation history**. Trying to accept that link should return HTTP `422`.
+6. **Manager:** Create a separate test invitation and revoke it from the matching tenant or technician invitation history. Trying to accept that link should return HTTP `422`.
 
 ## API overview
 
@@ -95,9 +97,17 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 | `POST /api/manager/tenant-invitations` | Create a tenant invitation |
 | `POST /api/manager/tenant-invitations/{id}/revoke` | Revoke a pending invitation |
 | `POST /api/tenant-invitations/accept` | Accept an invitation and create a tenant account |
+| `GET /api/manager/properties` | List managed properties for the technician invitation form |
+| `GET /api/manager/technicians` | List technician–property assignments for managed properties |
+| `GET /api/manager/technician-invitations` | List technician invitation history |
+| `POST /api/manager/technician-invitations` | Create a technician invitation for a managed property |
+| `POST /api/manager/technician-invitations/{invitationId}/revoke` | Revoke a pending technician invitation |
+| `POST /api/technician-invitations/accept` | Create a technician account and link it to the invited property |
 
 ## Project status
 
-The maintenance request lifecycle, photo access, and tenant invitation workflow have been exercised through the React UI and Postman during local development. The next milestone is a manager-facing technician roster and invitation workflow for linking technicians to properties.
+Manual checks in React and Postman covered tenant and technician onboarding, single-use links, revocation, and the maintenance request lifecycle. A technician invited through React received a request, resolved it with a repair note, and the manager closed it. A revoked technician link was rejected during signup.
+
+The next milestone is to display the existing technician roster API in the manager dashboard.
 
 Keep local environment files, credentials, bearer tokens, invitation links, database dumps, and tenant uploads out of Git. Use placeholder values in environment templates and synthetic data in public demos.
