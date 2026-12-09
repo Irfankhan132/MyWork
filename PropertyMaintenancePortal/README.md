@@ -1,6 +1,6 @@
 # Property Maintenance Portal
 
-Property Maintenance Portal is a full-stack web application built with React, Laravel, and PostgreSQL for managing repairs across rental properties. It brings the original report, technician assignment, repair notes, and status history together in one request. A tenant can report a problem in their unit, a manager can assign it to a technician who works at that property, and the technician can record the repair before the manager closes the request.
+Property Maintenance Portal is a full-stack web application built with PHP, React, Laravel, JavaScript, and PostgreSQL for managing repairs across rental properties. It brings the original report, technician assignment, repair notes, and status history together in one request. A tenant can report a problem in their unit, a manager can assign it to a technician who works at that property, and the technician can record the repair before the manager closes the request.
 
 ## What you can do
 
