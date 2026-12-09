@@ -75,6 +75,7 @@ export default function App() {
   const [technicianInvitations, setTechnicianInvitations] = useState(null)
   const [technicianLinkCopied, setTechnicianLinkCopied] = useState(false)
   const [technicianRoster, setTechnicianRoster] = useState(null)
+  const [rosterProperties, setRosterProperties] = useState([])
 
 
   async function loadRequests() {
@@ -331,12 +332,31 @@ export default function App() {
       properties.map((property) => [property.id, property.name]),
     )
 
+    setRosterProperties(properties)
+    
+
     setTechnicianRoster(
       technicians.map((technician) => ({
         ...technician,
         property_name: propertyNames.get(technician.property_id),
       })),
     )
+  }
+
+  function linkTechnicianToProperty(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const fields = new FormData(form)
+    const propertyId = Number(fields.get('property_id'))
+    const technicianId = Number(fields.get('technician_id'))
+
+    return run(async () => {
+      await postWithCsrf(`/api/manager/properties/${propertyId}/technicians`, {
+        technician_id: technicianId,
+      })
+      await loadTechnicianRoster()
+      form.reset()
+    })
   }
 
   function revokeTechnicianInvitation(invitation) {
@@ -718,6 +738,33 @@ export default function App() {
               {technicianRoster?.length === 0 && (
                 <p>No technicians are linked to your properties yet.</p>
               )}
+
+
+              {technicianRoster?.length > 0 && rosterProperties.length > 0 && (
+                <form onSubmit={linkTechnicianToProperty}>
+                  <label htmlFor="roster-link-technician">Technician</label>
+                  <select id="roster-link-technician" name="technician_id" defaultValue="" required>
+                    <option value="" disabled>Choose a technician</option>
+                    {Array.from(
+                      new Map(technicianRoster.map((row) => [row.technician_id, row.technician_name])),
+                      ([id, name]) => <option key={id} value={id}>{name}</option>,
+                    )}
+                  </select>
+
+                  <label htmlFor="roster-link-property">Property</label>
+                  <select id="roster-link-property" name="property_id" defaultValue="" required>
+                    <option value="" disabled>Choose a property</option>
+                    {rosterProperties.map((property) => (
+                      <option key={property.id} value={property.id}>
+                        {property.name} (#{property.id})
+                      </option>
+                    ))}
+                  </select>
+
+                  <button type="submit" disabled={busy}>Link technician to property</button>
+                </form>
+              )}
+
 
               {technicianRoster?.length > 0 && (
                 <table>

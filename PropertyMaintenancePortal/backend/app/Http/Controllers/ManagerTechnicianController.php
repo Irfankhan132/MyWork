@@ -38,6 +38,8 @@ class ManagerTechnicianController extends Controller
 
         return response()->json(['data' => $technicians]);
     }
+
+
     public function properties(Request $request): JsonResponse
     {
         $properties = Property::query()
@@ -47,5 +49,41 @@ class ManagerTechnicianController extends Controller
             ->get(['id', 'name']);
 
         return response()->json(['data' => $properties]);
+    }
+
+    public function store(Request $request, int $property): JsonResponse
+    {
+        $managerId = $request->user()->id;
+
+        $targetIsManaged = DB::table('properties')
+            ->where('id', $property)
+            ->where('manager_id', $managerId)
+            ->exists();
+
+        abort_unless($targetIsManaged, 404, 'Property not found.');
+
+        $validated = $request->validate([
+            'technician_id' => ['required', 'integer', 'min:1'],
+        ]);
+
+        $technicianId = (int) $validated['technician_id'];
+
+        $onManagerRoster = DB::table('property_technicians')
+            ->join('properties', 'properties.id', '=', 'property_technicians.property_id')
+            ->where('properties.manager_id', $managerId)
+            ->where('property_technicians.technician_id', $technicianId)
+            ->exists();
+
+        abort_unless($onManagerRoster, 404, 'Technician not found on your roster.');
+
+        $inserted = DB::table('property_technicians')->insertOrIgnore([
+            'property_id' => $property,
+            'technician_id' => $technicianId,
+        ]);
+
+        return response()->json([
+            'property_id' => $property,
+            'technician_id' => $technicianId,
+        ], $inserted ? 201 : 200);
     }
 }

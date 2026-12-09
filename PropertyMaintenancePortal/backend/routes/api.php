@@ -57,6 +57,12 @@ Route::get('/manager/units', [TenantInvitationController::class, 'units'])
 Route::get('/manager/technicians', [ManagerTechnicianController::class, 'index'])
     ->middleware('auth:sanctum');
 
+Route::post('/manager/properties/{property}/technicians', [
+    ManagerTechnicianController::class, 'store',
+])->whereNumber('property')
+    ->middleware('auth:sanctum');
+
+
 Route::get('/manager/properties', [ManagerTechnicianController::class, 'properties'])
     ->middleware('auth:sanctum');
 
