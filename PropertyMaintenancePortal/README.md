@@ -7,14 +7,14 @@ A full-stack web application for reporting and managing maintenance issues in re
 | Role | Workflow |
 | --- | --- |
 | Tenant | Accept an invitation for a specific unit, set a password, submit a maintenance request with an optional photo, and track your own requests and repair notes. |
-| Manager | Review requests for managed properties, view or download photos, assign eligible technicians, close resolved requests, and manage tenant and technician invitations. |
+| Manager | Review requests for managed properties, view or download photos, assign eligible technicians, link existing technicians to multiple managed properties, close resolved requests, and manage tenant and technician invitations. |
 | Technician | Accept a property invitation, set a password, view assigned requests and their photos, start work, and mark requests resolved with a repair note. |
 
 The request lifecycle is **Submitted → Assigned → In progress → Resolved → Closed**. The history records status changes, who made them, and when. Tenant request lists are scoped to their own tenancies, including when two tenants share a unit.
 
 Managers can invite tenants to a specific unit and technicians to a managed property. They can generate and copy links in React, review both invitation histories, and revoke pending links. Invitations are single-use and expire after 48 hours. The histories show pending, accepted, expired, and revoked states. The app rejects revoked links during signup.
 
-Accepting a technician invitation creates the account and links it to the selected property in one transaction. That link makes the technician eligible for the property's maintenance assignments. The manager API also provides a read-only roster of technicians linked to managed properties.
+Accepting a technician invitation creates the account and links it to the selected property in one transaction. That link makes the technician eligible for the property's maintenance assignments. In the React manager dashboard, the **Technicians** roster shows each technician–property link. Managers can link a technician already on their roster to another property they manage using the same technician account. The roster refreshes after linking, and the maintenance request’s technician dropdown lists only technicians linked to that request’s property.
 
 ## Tech stack and structure
 
@@ -79,6 +79,12 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 5. **Manager:** Close the request. Review its history and confirm the tenant can see the final status.
 6. **Manager:** Create a separate test invitation and revoke it from the matching tenant or technician invitation history. Trying to accept that link should return HTTP `422`.
 
+### Try linking an existing technician to a second property
+
+1. Sign in as a manager with two managed properties and a technician linked to the first property.
+2. Under **Technicians**, click **Load technicians**, choose the technician and the second property, and click **Link technician to property**. Confirm that the roster shows the technician under both properties.
+3. Submit a request as a tenant at the second property. In the manager queue, confirm the technician appears in the assignment dropdown and assign the request.
+
 ## API overview
 
 | Method and route | Purpose |
@@ -97,8 +103,9 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 | `POST /api/manager/tenant-invitations` | Create a tenant invitation |
 | `POST /api/manager/tenant-invitations/{id}/revoke` | Revoke a pending invitation |
 | `POST /api/tenant-invitations/accept` | Accept an invitation and create a tenant account |
-| `GET /api/manager/properties` | List managed properties for the technician invitation form |
-| `GET /api/manager/technicians` | List technician–property assignments for managed properties |
+| `GET /api/manager/properties` | List managed properties for technician invitations and roster linking |
+| `GET /api/manager/technicians` | List technician–property links for managed properties |
+| `POST /api/manager/properties/{property}/technicians` | Link a technician already on the manager’s roster to another managed property. Accepts `technician_id` and returns `201` for a new link or `200` for an existing link. |
 | `GET /api/manager/technician-invitations` | List technician invitation history |
 | `POST /api/manager/technician-invitations` | Create a technician invitation for a managed property |
 | `POST /api/manager/technician-invitations/{invitationId}/revoke` | Revoke a pending technician invitation |
@@ -108,6 +115,6 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 
 Manual checks in React and Postman covered tenant and technician onboarding, single-use links, revocation, and the maintenance request lifecycle. A technician invited through React received a request, resolved it with a repair note, and the manager closed it. A revoked technician link was rejected during signup.
 
-The next milestone is to display the existing technician roster API in the manager dashboard.
+Multi-property linking was verified in Postman and in the React manager dashboard. Repeating the link request produced a single roster entry per technician and property. The manager then linked Demo Technician 4 to a second property in React and saw the roster update automatically. A request for unit 2B at that property listed only Demo Technician 3 and Demo Technician 4 as eligible. The manager assigned it to Demo Technician 4, who started and resolved it before the manager closed it. The request history showed all five statuses.
 
 Keep local environment files, credentials, bearer tokens, invitation links, database dumps, and tenant uploads out of Git. Use placeholder values in environment templates and synthetic data in public demos.
