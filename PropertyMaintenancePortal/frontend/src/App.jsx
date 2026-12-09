@@ -74,6 +74,7 @@ export default function App() {
   const [technicianInvitationLink, setTechnicianInvitationLink] = useState('')
   const [technicianInvitations, setTechnicianInvitations] = useState(null)
   const [technicianLinkCopied, setTechnicianLinkCopied] = useState(false)
+  const [technicianRoster, setTechnicianRoster] = useState(null)
 
 
   async function loadRequests() {
@@ -300,6 +301,42 @@ export default function App() {
 
     const { data } = await response.json()
     setTechnicianInvitations(data)
+  }
+
+  async function loadTechnicianRoster() {
+    const options = {
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+    }
+
+    const [rosterResponse, propertiesResponse] = await Promise.all([
+      fetch('/api/manager/technicians', options),
+      fetch('/api/manager/properties', options),
+    ])
+
+    if (!rosterResponse.ok) {
+      throw new Error(`Could not load technicians (HTTP ${rosterResponse.status}).`)
+    }
+
+    if (!propertiesResponse.ok) {
+      throw new Error(`Could not load properties (HTTP ${propertiesResponse.status}).`)
+    }
+
+    const [{ data: technicians }, { data: properties }] = await Promise.all([
+      rosterResponse.json(),
+      propertiesResponse.json(),
+    ])
+
+    const propertyNames = new Map(
+      properties.map((property) => [property.id, property.name]),
+    )
+
+    setTechnicianRoster(
+      technicians.map((technician) => ({
+        ...technician,
+        property_name: propertyNames.get(technician.property_id),
+      })),
+    )
   }
 
   function revokeTechnicianInvitation(invitation) {
@@ -657,6 +694,47 @@ export default function App() {
                               Revoke
                             </button>
                           )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
+          )}
+
+          {signedIn && isManager && (
+            <section aria-labelledby="technician-roster-heading">
+              <h2 id="technician-roster-heading">Technicians</h2>
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => run(loadTechnicianRoster)}
+              >
+                {technicianRoster === null ? 'Load technicians' : 'Refresh technicians'}
+              </button>
+
+              {technicianRoster?.length === 0 && (
+                <p>No technicians are linked to your properties yet.</p>
+              )}
+
+              {technicianRoster?.length > 0 && (
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Technician</th>
+                      <th scope="col">Property</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {technicianRoster.map((technician) => (
+                      <tr key={`${technician.technician_id}-${technician.property_id}`}>
+                        <td>{technician.technician_name}</td>
+                        <td>
+                          {technician.property_name
+                            ? `${technician.property_name} (#${technician.property_id})`
+                            : `Property #${technician.property_id}`}
                         </td>
                       </tr>
                     ))}
