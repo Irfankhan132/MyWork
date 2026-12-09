@@ -1,20 +1,38 @@
 # Property Maintenance Portal
 
-A full-stack web application for reporting and managing maintenance issues in rental properties. Tenants submit requests, property managers assign them, and technicians record the work. Each request keeps a status history so users can follow its progress.
+Property Maintenance Portal is a full-stack web application built with React, Laravel, and PostgreSQL for managing repairs across rental properties. It brings the original report, technician assignment, repair notes, and status history together in one request. A tenant can report a problem in their unit, a manager can assign it to a technician who works at that property, and the technician can record the repair before the manager closes the request.
 
 ## What you can do
 
 | Role | Workflow |
 | --- | --- |
-| Tenant | Accept an invitation for a specific unit, set a password, submit a maintenance request with an optional photo, and track your own requests and repair notes. |
-| Manager | Review requests for managed properties, view or download photos, assign eligible technicians, link existing technicians to multiple managed properties, close resolved requests, and manage tenant and technician invitations. |
-| Technician | Accept a property invitation, set a password, view assigned requests and their photos, start work, and mark requests resolved with a repair note. |
+| Tenant | Accept an invitation tied to a specific unit and set a password. Submit a maintenance request with a title, description, and optional photo. Follow the status and read repair notes on your own requests, even when another tenant shares the same unit. |
+| Manager | Review the maintenance queue for your properties, view or download request photos, assign eligible technicians, and close resolved requests. Use the dashboard to manage tenant and technician invitations and link technicians on your roster to additional properties. |
+| Technician | Accept an invitation tied to a property and set a password. Use **Assigned to me** to review assigned requests and any attached photos, start work, and mark the request resolved with a repair note. |
 
-The request lifecycle is **Submitted → Assigned → In progress → Resolved → Closed**. The history records status changes, who made them, and when. Tenant request lists are scoped to their own tenancies, including when two tenants share a unit.
+### Maintenance request lifecycle
 
-Managers can invite tenants to a specific unit and technicians to a managed property. They can generate and copy links in React, review both invitation histories, and revoke pending links. Invitations are single-use and expire after 48 hours. The histories show pending, accepted, expired, and revoked states. The app rejects revoked links during signup.
+| Status | Who updates it | What happens |
+| --- | --- | --- |
+| Submitted | Tenant | Reports a maintenance issue for their unit. The request appears in the manager’s maintenance queue. |
+| Assigned | Manager | Picks a technician linked to the property. The request appears in that technician’s **Assigned to me** view. |
+| In progress | Technician | Starts work on the assigned request. |
+| Resolved | Technician | Records the outcome in a repair note and marks the work complete. |
+| Closed | Manager | Reviews the resolved request and closes it. |
 
-Accepting a technician invitation creates the account and links it to the selected property in one transaction. That link makes the technician eligible for the property's maintenance assignments. In the React manager dashboard, the **Technicians** roster shows each technician–property link. Managers can link a technician already on their roster to another property they manage using the same technician account. The roster refreshes after linking, and the maintenance request’s technician dropdown lists only technicians linked to that request’s property.
+The request history records each status change, who made it, and when. Managers and tenants can use the history to follow the request from initial report to closure.
+
+### Tenant and technician invitations
+
+Managers select a unit for a tenant invitation or a property for a technician invitation, then generate and copy a signup link in the React dashboard. The recipient opens the link and creates an account. Each link can be used once and expires after 48 hours.
+
+The dashboard keeps separate invitation histories for tenants and technicians. Each entry shows whether the invitation is **pending**, **accepted**, **expired**, or **revoked**. Managers can revoke a pending invitation, and the app rejects that link if someone later tries to sign up with it.
+
+### Technician roster and property eligibility
+
+Accepting a technician invitation creates the account and its first property link in one database transaction. The manager’s **Technicians** roster shows one row per technician–property link. A manager can select a technician already on their roster, link that same account to another property they manage, and see the new link appear automatically.
+
+The assignment dropdown uses the property of the unit on the request. For example, when a tenant in unit **2B** at **Demo Residence 2** reports a leaking tap, the manager can choose from technicians linked to **Demo Residence 2**. The assigned technician then handles the request from the same **Assigned to me** view they use for their other properties.
 
 ## Tech stack and structure
 
