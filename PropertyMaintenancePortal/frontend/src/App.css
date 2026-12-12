@@ -182,3 +182,107 @@
     border-right-color: var(--border);
   }
 }
+
+.sign-in-page {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: linear-gradient(145deg, #e1edf9 0%, #f6f8fc 70%);
+  color: #172539;
+  text-align: left;
+}
+
+.sign-in-page .sign-in-brand {
+  margin: 0;
+  color: #20517b;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sign-in-page > h1 {
+  margin: 0 0 0.5rem;
+  color: #14283f;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+}
+
+.sign-in-page .sign-in-form {
+  display: grid;
+  gap: 1.15rem;
+  width: min(100%, 26rem);
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid #cbd6e2;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(20 40 63 / 9%);
+}
+
+.sign-in-page .sign-in-form > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sign-in-page label {
+  font-weight: 600;
+}
+
+.sign-in-page input,
+.sign-in-page button {
+  width: 100%;
+  min-height: 2.85rem;
+  box-sizing: border-box;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.sign-in-page input {
+  border: 1px solid #879bb0;
+  background: #fff;
+  color: #172539;
+}
+
+.sign-in-page button {
+  border: 1px solid transparent;
+  background: #20517b;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sign-in-page button:hover:not(:disabled) {
+  background: #173d61;
+}
+
+.sign-in-page button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.sign-in-page :focus-visible {
+  outline: 2px solid #2079bc;
+  outline-offset: 3px;
+}
+
+.sign-in-page > [role="alert"],
+.sign-in-page > [role="status"] {
+  width: min(100%, 26rem);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #e1edf9;
+  overflow-wrap: anywhere;
+}
+
+.sign-in-page > [role="alert"] {
+  background: #fee2e2;
+  color: #7f1d1d;
+}

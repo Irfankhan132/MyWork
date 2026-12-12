@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import './manager-dashboard.css'
+import './sign-in.css'
 
 async function postWithCsrf(path, body, method = 'POST') {
   const csrfResponse = await fetch('/sanctum/csrf-cookie', {
@@ -38,9 +40,9 @@ async function postWithCsrf(path, body, method = 'POST') {
     const data = await response.json().catch(() => null)
     throw new Error(data?.message ?? `Request failed (HTTP ${response.status}).`)
   }
-    if (response.headers.get('content-type')?.includes('application/json')) {
-      return response.json()
-    }
+  if (response.headers.get('content-type')?.includes('application/json')) {
+    return response.json()
+  }
 }
 
 export default function App() {
@@ -50,7 +52,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [isManager, setIsManager] = useState(false)
   const [isTechnician, setIsTechnician] = useState(false)
-  
+
 
   const [signupInvitation, setSignupInvitation] = useState(() => {
     const params = new URLSearchParams(window.location.hash.slice(1))
@@ -64,7 +66,7 @@ export default function App() {
     return tenantToken ? { type: 'tenant', token: tenantToken } : null
   })
 
-  
+
   const [invitationAccepted, setInvitationAccepted] = useState(false)
   const [inviteUnits, setInviteUnits] = useState(null)
   const [invitationLink, setInvitationLink] = useState('')
@@ -333,7 +335,7 @@ export default function App() {
     )
 
     setRosterProperties(properties)
-    
+
 
     setTechnicianRoster(
       technicians.map((technician) => ({
@@ -480,58 +482,12 @@ export default function App() {
     })
   }
 
-  if (signupInvitation) {
-    return (
-      <main>
-        <h1>Accept {signupInvitation.type} invitation</h1>
-        <form onSubmit={acceptInvitation}>
-          <div>
-            <label htmlFor="invite-name">Full name</label>
-            <input id="invite-name" name="name" autoComplete="name" maxLength={255} required />
-          </div>
-
-          <div>
-            <label htmlFor="invite-password">New password (at least 12 characters)</label>
-            <input
-              id="invite-password"
-              name="password"
-              type="password"
-              autoComplete="new-password"
-              minLength={12}
-              maxLength={72}
-              required
-            />
-          </div>
-
-          <div>
-            <label htmlFor="invite-confirmation">Confirm password</label>
-            <input
-              id="invite-confirmation"
-              name="password_confirmation"
-              type="password"
-              autoComplete="new-password"
-              minLength={12}
-              maxLength={72}
-              required
-            />
-          </div>
-
-          <button type="submit" disabled={busy}>
-            {busy ? 'Creating account…' : `Create ${signupInvitation.type} account`}
-          </button>
-        </form>
-
-        {error && <p role="alert">{error}</p>}
-      </main>
-    )
-  }
-
-
-
-
   return (
-    <main>
-      <h1>
+    <main className={signedIn ? 'manager-dashboard' : 'sign-in-page'}>
+      {!signedIn && (
+        <p className="sign-in-brand">Property Maintenance Portal</p>
+      )}
+      <h1 className="manager-dashboard-title">
         {signedIn
           ? (isManager
             ? 'Maintenance queue'
@@ -545,7 +501,7 @@ export default function App() {
       )}
 
       {signedIn ? (
-        <div>
+        <div className="manager-dashboard-actions">
           <button type="button" disabled={busy} onClick={() => run(loadRequests)}>
             Refresh requests
           </button>
@@ -554,7 +510,7 @@ export default function App() {
           </button>
         </div>
       ) : (
-        <form onSubmit={signIn}>
+        <form className="sign-in-form" onSubmit={signIn}>
           <div>
             <label htmlFor="email">Email</label>
             <input
@@ -577,100 +533,391 @@ export default function App() {
             />
           </div>
 
-          <button type="submit" disabled={busy}>Sign in</button>
+          <button type="submit" disabled={busy}>
+            {busy ? 'Signing in…' : 'Sign in'}
+          </button>
         </form>
       )}
 
       {signedIn && isManager && (
-        <section aria-labelledby="invite-tenant-heading">
-          <h2 id="invite-tenant-heading">Invite tenant</h2>
+        <nav className="manager-navigation" aria-label="Manager dashboard">
+          <a href="#manager-queue">Queue</a>
+          <a href="#manager-technicians">Technicians</a>
+          <a href="#manager-invitations">Invitations</a>
+        </nav>
+      )}
 
-          {inviteUnits === null ? (
-            <button type="button" disabled={busy} onClick={openInviteForm}>
-              Invite tenant
-            </button>
-          ) : inviteUnits.length === 0 ? (
-            <p>No units are available for invitations.</p>
-          ) : (
-            <form onSubmit={createInvitation}>
-              <div>
-                <label htmlFor="invite-unit">Unit</label>
-                <select id="invite-unit" name="unit_id" defaultValue="" required>
-                  <option value="" disabled>Choose a unit</option>
-                  {inviteUnits.map((unit) => (
-                    <option key={unit.id} value={unit.id}>
-                      {unit.unit_number}
-                    </option>
-                  ))}
-                </select>
-              </div>
+      {signedIn && !isManager && !isTechnician && requests !== null && (
+        <form className="manager-panel" onSubmit={submitRequest}>
+          <h2>New maintenance request</h2>
 
-              <div>
-                <label htmlFor="invite-email">Tenant email</label>
-                <input id="invite-email" name="email" type="email" required />
-              </div>
+          <div>
+            <label htmlFor="request-title">Title</label>
+            <input id="request-title" name="title" maxLength={150} required />
+          </div>
 
-              <button type="submit" disabled={busy}>Generate invitation link</button>
-            </form>
+          <div>
+            <label htmlFor="request-description">Description</label>
+            <textarea
+              id="request-description"
+              name="description"
+              maxLength={5000}
+              required
+            />
+          </div>
+
+          <div>
+            <label htmlFor="request-photo">Photo (optional, up to 2MB)</label>
+            <input id="request-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} />
+          </div>
+
+          <button type="submit" disabled={busy}>Submit request</button>
+        </form>
+      )}
+
+      {busy && <p role="status">Please wait…</p>}
+      {error && <p role="alert">{error}</p>}
+
+      {signedIn && (
+        <section id={isManager ? 'manager-queue' : undefined} aria-label="Maintenance requests">
+          {signedIn && requests?.length === 0 && (
+            <p>No maintenance requests yet.</p>
           )}
 
-          {invitationLink && (
-            <div>
-              <label htmlFor="invitation-link">Invitation link</label>
-              <input
-                id="invitation-link"
-                type="text"
-                value={invitationLink}
-                readOnly
-                onFocus={(event) => event.currentTarget.select()}
-              />
-              <button type="button" disabled={busy} onClick={copyInvitationLink}>
-                Copy link
-              </button>
-              {inviteCopied && <p role="status">Invitation link copied.</p>}
-            </div>
+          {signedIn && requests?.length > 0 && (
+            <ul className="request-list">
+              {requests.map((request) => (
+                <li className="request-card" key={request.id}>
+                  <h2>{request.title}</h2>
+                  {(isManager || isTechnician) && <p>Unit: {request.unit_number}</p>}
+                  <p>{request.description}</p>
+                  <p className="request-status" data-status={request.status}>
+                    {request.status.replaceAll('_', ' ')}
+                  </p>
+
+                  {isTechnician && request.status === 'assigned' && (
+                    <button type="button" disabled={busy} onClick={() => startWork(request.id)}>
+                      Start work
+                    </button>
+                  )}
+
+                  {request.has_photo && (
+                    <p>
+                      <a
+                        href={`/api/maintenance-requests/${request.id}/photo`}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        View photo (opens in a new tab)
+                      </a>
+                      {' · '}
+                      <a href={`/api/maintenance-requests/${request.id}/photo?download=1`}>
+                        Download photo
+                      </a>
+                    </p>
+                  )}
+
+                  {request.resolution_note && <p>Repair note: {request.resolution_note}</p>}
+
+                  {isTechnician && request.status === 'in_progress' && (
+                    <form onSubmit={(event) => resolveRequest(event, request.id)}>
+                      <label htmlFor={`resolution-${request.id}`}>Repair note</label>
+                      <textarea
+                        id={`resolution-${request.id}`}
+                        name="resolution_note"
+                        maxLength={2000}
+                        required
+                      />
+                      <button type="submit" disabled={busy}>Mark resolved</button>
+                    </form>
+                  )}
+
+
+                  {request.history?.length > 0 && (
+                    <details>
+                      <summary>Request history ({request.history.length})</summary>
+                      <ol>
+                        {request.history.map((event) => (
+                          <li key={event.id}>
+                            <strong>{event.status.replaceAll('_', ' ')}</strong>
+                            {' · '}{event.actor_name}
+                            {' · '}
+                            <time dateTime={event.created_at}>
+                              {new Date(event.created_at).toLocaleString()}
+                            </time>
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  )}
+
+                  {isManager && request.status === 'resolved' &&
+                    (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => closeRequest(request.id)}
+                      >
+                        Close request
+                      </button>
+                    )}
+
+                  {isManager && request.status === 'submitted' && (
+                    request.eligible_technicians?.length > 0 ? (
+                      <form onSubmit={(event) => assignTechnician(event, request.id)}>
+                        <label htmlFor={`technician-${request.id}`}>Technician</label>
+                        <select
+                          id={`technician-${request.id}`}
+                          name="technician_id"
+                          defaultValue=""
+                          required
+                          disabled={busy}
+                        >
+                          <option value="" disabled>Choose a technician</option>
+                          {request.eligible_technicians.map((technician) => (
+                            <option key={technician.id} value={technician.id}>
+                              {technician.name}
+                            </option>
+                          ))}
+                        </select>
+                        <button type="submit" disabled={busy}>Assign technician</button>
+                      </form>
+                    ) : (
+                      <p>No technicians are linked to this property.</p>
+                    )
+                  )}
+                </li>
+              ))}
+            </ul>
           )}
         </section>
       )}
-      
-
 
       {signedIn && isManager && (
-        <section aria-labelledby="invite-technician-heading">
-          <h2 id="invite-technician-heading">Invite technician</h2>
+        <section id="manager-technicians" className="manager-panel" aria-labelledby="technician-roster-heading">
+          <h2 id="technician-roster-heading">Technicians</h2>
 
-          {technicianInviteProperties === null ? (
-            <button type="button" disabled={busy} onClick={openTechnicianInviteForm}>
-              Invite technician
-            </button>
-          ) : technicianInviteProperties.length === 0 ? (
-            <p>You do not manage any properties.</p>
-          ) : (
-            <form onSubmit={createTechnicianInvitation}>
-              <div>
-                <label htmlFor="technician-invite-property">Property</label>
-                <select id="technician-invite-property" name="property_id" defaultValue="" required>
-                  <option value="" disabled>Choose a property</option>
-                  {technicianInviteProperties.map((property) => (
-                    <option key={property.id} value={property.id}>
-                      {property.name} (#{property.id})
-                    </option>
-                  ))}
-                </select>
-              </div>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => run(loadTechnicianRoster)}
+          >
+            {technicianRoster === null ? 'Load technicians' : 'Refresh technicians'}
+          </button>
 
-              <div>
-                <label htmlFor="technician-invite-email">Technician email</label>
-                <input id="technician-invite-email" name="email" type="email" required />
-              </div>
+          {technicianRoster?.length === 0 && (
+            <p>No technicians are linked to your properties yet.</p>
+          )}
 
-              <button type="submit" disabled={busy}>Generate technician link</button>
+
+          {technicianRoster?.length > 0 && rosterProperties.length > 0 && (
+            <form onSubmit={linkTechnicianToProperty}>
+              <label htmlFor="roster-link-technician">Technician</label>
+              <select id="roster-link-technician" name="technician_id" defaultValue="" required>
+                <option value="" disabled>Choose a technician</option>
+                {Array.from(
+                  new Map(technicianRoster.map((row) => [row.technician_id, row.technician_name])),
+                  ([id, name]) => <option key={id} value={id}>{name}</option>,
+                )}
+              </select>
+
+              <label htmlFor="roster-link-property">Property</label>
+              <select id="roster-link-property" name="property_id" defaultValue="" required>
+                <option value="" disabled>Choose a property</option>
+                {rosterProperties.map((property) => (
+                  <option key={property.id} value={property.id}>
+                    {property.name} (#{property.id})
+                  </option>
+                ))}
+              </select>
+
+              <button type="submit" disabled={busy}>Link technician to property</button>
             </form>
           )}
 
-          {signedIn && isManager && (
-            <section aria-labelledby="technician-invitation-history-heading">
-              <h2 id="technician-invitation-history-heading"> Technician invitation history </h2>
+
+          {technicianRoster?.length > 0 && (
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Technician</th>
+                  <th scope="col">Property</th>
+                </tr>
+              </thead>
+              <tbody>
+                {technicianRoster.map((technician) => (
+                  <tr key={`${technician.technician_id}-${technician.property_id}`}>
+                    <td>{technician.technician_name}</td>
+                    <td>
+                      {technician.property_name
+                        ? `${technician.property_name} (#${technician.property_id})`
+                        : `Property #${technician.property_id}`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+      )}
+
+      {signedIn && isManager && (
+        <section id="manager-invitations" aria-labelledby="manager-invitations-heading">
+          <h2 id="manager-invitations-heading">Invitations</h2>
+          <div className="manager-invitation-grid">
+
+            <section className="manager-panel" aria-labelledby="invite-tenant-heading">
+              <h2 id="invite-tenant-heading">Invite tenant</h2>
+
+              {inviteUnits === null ? (
+                <button type="button" disabled={busy} onClick={openInviteForm}>
+                  Invite tenant
+                </button>
+              ) : inviteUnits.length === 0 ? (
+                <p>No units are available for invitations.</p>
+              ) : (
+                <form onSubmit={createInvitation}>
+                  <div>
+                    <label htmlFor="invite-unit">Unit</label>
+                    <select id="invite-unit" name="unit_id" defaultValue="" required>
+                      <option value="" disabled>Choose a unit</option>
+                      {inviteUnits.map((unit) => (
+                        <option key={unit.id} value={unit.id}>
+                          {unit.unit_number}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="invite-email">Tenant email</label>
+                    <input id="invite-email" name="email" type="email" required />
+                  </div>
+
+                  <button type="submit" disabled={busy}>Generate invitation link</button>
+                </form>
+              )}
+
+              {invitationLink && (
+                <div>
+                  <label htmlFor="invitation-link">Invitation link</label>
+                  <input
+                    id="invitation-link"
+                    type="text"
+                    value={invitationLink}
+                    readOnly
+                    onFocus={(event) => event.currentTarget.select()}
+                  />
+                  <button type="button" disabled={busy} onClick={copyInvitationLink}>
+                    Copy link
+                  </button>
+                  {inviteCopied && <p role="status">Invitation link copied.</p>}
+                </div>
+              )}
+            </section>
+
+            <section className="manager-panel" aria-labelledby="invite-technician-heading">
+              <h2 id="invite-technician-heading">Invite technician</h2>
+
+              {technicianInviteProperties === null ? (
+                <button type="button" disabled={busy} onClick={openTechnicianInviteForm}>
+                  Invite technician
+                </button>
+              ) : technicianInviteProperties.length === 0 ? (
+                <p>You do not manage any properties.</p>
+              ) : (
+                <form onSubmit={createTechnicianInvitation}>
+                  <div>
+                    <label htmlFor="technician-invite-property">Property</label>
+                    <select id="technician-invite-property" name="property_id" defaultValue="" required>
+                      <option value="" disabled>Choose a property</option>
+                      {technicianInviteProperties.map((property) => (
+                        <option key={property.id} value={property.id}>
+                          {property.name} (#{property.id})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="technician-invite-email">Technician email</label>
+                    <input id="technician-invite-email" name="email" type="email" required />
+                  </div>
+
+                  <button type="submit" disabled={busy}>Generate technician link</button>
+                </form>
+              )}
+
+              {technicianInvitationLink && (
+                <div>
+                  <label htmlFor="technician-invitation-link">Technician invitation link</label>
+                  <input
+                    id="technician-invitation-link"
+                    value={technicianInvitationLink}
+                    readOnly
+                    onFocus={(event) => event.currentTarget.select()}
+                  />
+                  <button type="button" disabled={busy} onClick={copyTechnicianInvitationLink}>
+                    Copy link
+                  </button>
+                  {technicianLinkCopied && <p role="status">Technician invitation link copied.</p>}
+                </div>
+              )}
+            </section>
+
+            <section className="manager-panel" aria-labelledby="invitation-history-heading">
+              <h2 id="invitation-history-heading">Tenant invitation history</h2>
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => run(loadInvitations)}
+              >
+                {invitations === null ? 'Load invitations' : 'Refresh invitations'}
+              </button>
+
+              {invitations?.length === 0 && <p>No invitations yet.</p>}
+
+              {invitations?.length > 0 && (
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Tenant email</th>
+                      <th scope="col">Unit</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Expires</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {invitations.map((invitation) => (
+                      <tr key={invitation.id}>
+                        <td>{invitation.email}</td>
+                        <td>{invitation.unit_number}</td>
+                        <td>{invitation.status}</td>
+                        <td>{new Date(invitation.expires_at).toLocaleString()}</td>
+                        <td>
+                          {invitation.status === 'pending' ? (
+                            <button
+                              type="button"
+                              disabled={busy}
+                              onClick={() => revokeInvitation(invitation)}
+                            >
+                              Revoke
+                            </button>
+                          ) : (
+                            <span aria-label="No available actions">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </section>
+
+            <section className="manager-panel" aria-labelledby="technician-invitation-history-heading">
+              <h2 id="technician-invitation-history-heading">Technician invitation history</h2>
 
               <button
                 type="button"
@@ -705,7 +952,7 @@ export default function App() {
                         <td>{invitation.status}</td>
                         <td>{new Date(invitation.expires_at).toLocaleString()}</td>
                         <td>
-                          {invitation.status === 'pending' && (
+                          {invitation.status === 'pending' ? (
                             <button
                               type="button"
                               disabled={busy}
@@ -713,6 +960,8 @@ export default function App() {
                             >
                               Revoke
                             </button>
+                          ) : (
+                            <span aria-label="No available actions">—</span>
                           )}
                         </td>
                       </tr>
@@ -721,285 +970,8 @@ export default function App() {
                 </table>
               )}
             </section>
-          )}
-
-          {signedIn && isManager && (
-            <section aria-labelledby="technician-roster-heading">
-              <h2 id="technician-roster-heading">Technicians</h2>
-
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => run(loadTechnicianRoster)}
-              >
-                {technicianRoster === null ? 'Load technicians' : 'Refresh technicians'}
-              </button>
-
-              {technicianRoster?.length === 0 && (
-                <p>No technicians are linked to your properties yet.</p>
-              )}
-
-
-              {technicianRoster?.length > 0 && rosterProperties.length > 0 && (
-                <form onSubmit={linkTechnicianToProperty}>
-                  <label htmlFor="roster-link-technician">Technician</label>
-                  <select id="roster-link-technician" name="technician_id" defaultValue="" required>
-                    <option value="" disabled>Choose a technician</option>
-                    {Array.from(
-                      new Map(technicianRoster.map((row) => [row.technician_id, row.technician_name])),
-                      ([id, name]) => <option key={id} value={id}>{name}</option>,
-                    )}
-                  </select>
-
-                  <label htmlFor="roster-link-property">Property</label>
-                  <select id="roster-link-property" name="property_id" defaultValue="" required>
-                    <option value="" disabled>Choose a property</option>
-                    {rosterProperties.map((property) => (
-                      <option key={property.id} value={property.id}>
-                        {property.name} (#{property.id})
-                      </option>
-                    ))}
-                  </select>
-
-                  <button type="submit" disabled={busy}>Link technician to property</button>
-                </form>
-              )}
-
-
-              {technicianRoster?.length > 0 && (
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Technician</th>
-                      <th scope="col">Property</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {technicianRoster.map((technician) => (
-                      <tr key={`${technician.technician_id}-${technician.property_id}`}>
-                        <td>{technician.technician_name}</td>
-                        <td>
-                          {technician.property_name
-                            ? `${technician.property_name} (#${technician.property_id})`
-                            : `Property #${technician.property_id}`}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </section>
-          )}
-
-          {technicianInvitationLink && (
-            <div>
-              <label htmlFor="technician-invitation-link">Technician invitation link</label>
-              <input
-                id="technician-invitation-link"
-                value={technicianInvitationLink}
-                readOnly
-                onFocus={(event) => event.currentTarget.select()}
-              />
-              <button type="button" disabled={busy} onClick={copyTechnicianInvitationLink}>
-                Copy link
-              </button>
-              {technicianLinkCopied && <p role="status">Technician invitation link copied.</p>}
-            </div>
-          )}
+          </div>
         </section>
-      )}
-
-
-      {signedIn && isManager && (
-        <section aria-labelledby="invitation-history-heading">
-          <h2 id="invitation-history-heading">Invitation history</h2>
-
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => run(loadInvitations)}
-          >
-            {invitations === null ? 'Load invitations' : 'Refresh invitations'}
-          </button>
-
-          {invitations?.length === 0 && <p>No invitations yet.</p>}
-
-          {invitations?.length > 0 && (
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Tenant email</th>
-                  <th scope="col">Unit</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Expires</th>
-                  <th scope="col">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {invitations.map((invitation) => (
-                  <tr key={invitation.id}>
-                    <td>{invitation.email}</td>
-                    <td>{invitation.unit_number}</td>
-                    <td>{invitation.status}</td>
-                    <td>{new Date(invitation.expires_at).toLocaleString()}</td>
-                    <td>
-                      {invitation.status === 'pending' && (
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={() => revokeInvitation(invitation)}
-                        >
-                          Revoke
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </section>
-      )}
-
-
-      {signedIn && !isManager && !isTechnician && requests !== null && (
-        <form onSubmit={submitRequest}>
-          <h2>New maintenance request</h2>
-
-          <div>
-            <label htmlFor="request-title">Title</label>
-            <input id="request-title" name="title" maxLength={150} required />
-          </div>
-
-          <div>
-            <label htmlFor="request-description">Description</label>
-            <textarea
-              id="request-description"
-              name="description"
-              maxLength={5000}
-              required
-            />
-          </div>
-
-          <div>
-            <label htmlFor="request-photo">Photo (optional, up to 2MB)</label>
-            <input id="request-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} />
-          </div>
-
-          <button type="submit" disabled={busy}>Submit request</button>
-        </form>
-      )}
-
-      {busy && <p role="status">Please wait…</p>}
-      {error && <p role="alert">{error}</p>}
-
-      {signedIn && requests?.length === 0 && (
-        <p>No maintenance requests yet.</p>
-      )}
-
-      {signedIn && requests?.length > 0 && (
-        <ul>
-          {requests.map((request) => (
-            <li key={request.id}>
-              <h2>{request.title}</h2>
-              {(isManager || isTechnician) && <p>Unit: {request.unit_number}</p>}
-              <p>{request.description}</p>
-              <p>Status: {request.status}</p>
-
-              {isTechnician && request.status === 'assigned' && (
-                <button type="button" disabled={busy} onClick={() => startWork(request.id)}>
-                  Start work
-                </button>
-              )}
-
-              {request.has_photo && (
-                <p>
-                  <a
-                    href={`/api/maintenance-requests/${request.id}/photo`}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    View photo (opens in a new tab)
-                  </a>
-                  {' · '}
-                  <a href={`/api/maintenance-requests/${request.id}/photo?download=1`}>
-                    Download photo
-                  </a>
-                </p>
-              )}
-
-              {request.resolution_note && <p>Repair note: {request.resolution_note}</p>}
-
-              {isTechnician && request.status === 'in_progress' && (
-                <form onSubmit={(event) => resolveRequest(event, request.id)}>
-                  <label htmlFor={`resolution-${request.id}`}>Repair note</label>
-                  <textarea
-                    id={`resolution-${request.id}`}
-                    name="resolution_note"
-                    maxLength={2000}
-                    required
-                  />
-                  <button type="submit" disabled={busy}>Mark resolved</button>
-                </form>
-              )}
-
-
-              {request.history?.length > 0 && (
-                <details>
-                  <summary>Request history ({request.history.length})</summary>
-                  <ol>
-                    {request.history.map((event) => (
-                      <li key={event.id}>
-                        <strong>{event.status.replaceAll('_', ' ')}</strong>
-                        {' · '}{event.actor_name}
-                        {' · '}
-                        <time dateTime={event.created_at}>
-                          {new Date(event.created_at).toLocaleString()}
-                        </time>
-                      </li>
-                    ))}
-                  </ol>
-                </details>
-              )}
-
-              {isManager && request.status === 'resolved' && 
-              (
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => closeRequest(request.id)}
-                >
-                  Close request
-                </button>
-              )}
-
-              {isManager && request.status === 'submitted' && (
-                request.eligible_technicians?.length > 0 ? (
-                  <form onSubmit={(event) => assignTechnician(event, request.id)}>
-                    <label htmlFor={`technician-${request.id}`}>Technician</label>
-                    <select
-                      id={`technician-${request.id}`}
-                      name="technician_id"
-                      defaultValue=""
-                      required
-                      disabled={busy}
-                    >
-                      <option value="" disabled>Choose a technician</option>
-                      {request.eligible_technicians.map((technician) => (
-                        <option key={technician.id} value={technician.id}>
-                          {technician.name}
-                        </option>
-                      ))}
-                    </select>
-                    <button type="submit" disabled={busy}>Assign technician</button>
-                  </form>
-                ) : (
-                  <p>No technicians are linked to this property.</p>
-                )
-              )}
-            </li>
-          ))}
-        </ul>
       )}
     </main>
   )
