@@ -1,6 +1,6 @@
 # Property Maintenance Portal
 
-Property Maintenance Portal is a full-stack web application built with PHP, React, Laravel, JavaScript, and PostgreSQL for managing repairs across rental properties. It brings the original report, technician assignment, repair notes, and status history together in one request. A tenant can report a problem in their unit, a manager can assign it to a technician who works at that property, and the technician can record the repair before the manager closes the request.
+Property Maintenance Portal is a full-stack web application built with React, Laravel, and PostgreSQL for managing repairs across rental properties. It brings the original report, technician assignment, repair notes, and status history together in one request. A tenant can report a problem in their unit, a manager can assign it to a technician who works at that property, and the technician can record the repair before the manager closes the request.
 
 ## What you can do
 
@@ -9,6 +9,18 @@ Property Maintenance Portal is a full-stack web application built with PHP, Reac
 | Tenant | Accept an invitation tied to a specific unit and set a password. Submit a maintenance request with a title, description, and optional photo. Follow the status and read repair notes on your own requests, even when another tenant shares the same unit. |
 | Manager | Review the maintenance queue for your properties, view or download request photos, assign eligible technicians, and close resolved requests. Use the dashboard to manage tenant and technician invitations and link technicians on your roster to additional properties. |
 | Technician | Accept an invitation tied to a property and set a password. Use **Assigned to me** to review assigned requests and any attached photos, start work, and mark the request resolved with a repair note. |
+
+### Sign-in and dashboards
+
+Tenants, managers, and technicians use the same sign-in page. After signing in, each account opens its role-specific dashboard.
+
+| Role | Dashboard | Main controls |
+| --- | --- | --- |
+| Tenant | **My requests** | Submit a maintenance request in a dedicated form and track your own requests and repair notes. |
+| Manager | **Maintenance queue** | Review request cards first and jump to **Technicians** or **Invitations** from the dashboard navigation. |
+| Technician | **Assigned to me** | Review assigned requests, start work, and record a repair note when resolving a request. |
+
+All three dashboards share the same request cards and status badges. Request history expands within each card when available. The manager dashboard includes separate histories for tenant and technician invitations, with a **Revoke** action on pending invitations.
 
 ### Maintenance request lifecycle
 
@@ -130,6 +142,8 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 | `POST /api/technician-invitations/accept` | Create a technician account and link it to the invited property |
 
 ## Project status
+
+The shared sign-in page and redesigned dashboards were manually verified in the browser with tenant, manager, and technician accounts. Each account opened its expected dashboard with the shared styling.
 
 Manual checks in React and Postman covered tenant and technician onboarding, single-use links, revocation, and the maintenance request lifecycle. A technician invited through React received a request, resolved it with a repair note, and the manager closed it. A revoked technician link was rejected during signup.
 
