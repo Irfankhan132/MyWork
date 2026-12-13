@@ -1,26 +1,16 @@
 # Property Maintenance Portal
 
-Property Maintenance Portal is a full-stack web application built with React, Laravel, and PostgreSQL for managing repairs across rental properties. It brings the original report, technician assignment, repair notes, and status history together in one request. A tenant can report a problem in their unit, a manager can assign it to a technician who works at that property, and the technician can record the repair before the manager closes the request.
+A full-stack application for managing repairs across rental properties with React, Laravel, and PostgreSQL. Tenants report issues, managers assign work, and technicians document repairs. Each request keeps its optional photo, repair note, and status history together.
 
-## What you can do
+## Role-based workflows
 
-| Role | Workflow |
-| --- | --- |
-| Tenant | Accept an invitation tied to a specific unit and set a password. Submit a maintenance request with a title, description, and optional photo. Follow the status and read repair notes on your own requests, even when another tenant shares the same unit. |
-| Manager | Review the maintenance queue for your properties, view or download request photos, assign eligible technicians, and close resolved requests. Use the dashboard to manage tenant and technician invitations and link technicians on your roster to additional properties. |
-| Technician | Accept an invitation tied to a property and set a password. Use **Assigned to me** to review assigned requests and any attached photos, start work, and mark the request resolved with a repair note. |
+Users share one sign-in page and land on the dashboard for their role.
 
-### Sign-in and dashboards
-
-Tenants, managers, and technicians use the same sign-in page. After signing in, each account opens its role-specific dashboard.
-
-| Role | Dashboard | Main controls |
+| Role | Dashboard | What you can do |
 | --- | --- | --- |
-| Tenant | **My requests** | Submit a maintenance request in a dedicated form and track your own requests and repair notes. |
-| Manager | **Maintenance queue** | Review request cards first and jump to **Technicians** or **Invitations** from the dashboard navigation. |
-| Technician | **Assigned to me** | Review assigned requests, start work, and record a repair note when resolving a request. |
-
-All three dashboards share the same request cards and status badges. Request history expands within each card when available. The manager dashboard includes separate histories for tenant and technician invitations, with a **Revoke** action on pending invitations.
+| Tenant | **My requests** | Join through a unit invitation, submit a request with an optional photo, and follow your own requests and repair notes. |
+| Manager | **Maintenance queue** | Review requests for managed properties, view or download photos, assign eligible technicians, and close resolved requests. Use **Technicians** and **Invitations** to manage property coverage and onboarding. |
+| Technician | **Assigned to me** | Join through a property invitation, review assigned requests and photos, start work, and resolve requests with a repair note. |
 
 ### Maintenance request lifecycle
 
@@ -46,7 +36,7 @@ Accepting a technician invitation creates the account and its first property lin
 
 The assignment dropdown uses the property of the unit on the request. For example, when a tenant in unit **2B** at **Demo Residence 2** reports a leaking tap, the manager can choose from technicians linked to **Demo Residence 2**. The assigned technician then handles the request from the same **Assigned to me** view they use for their other properties.
 
-## Tech stack and structure
+## Architecture
 
 - **Frontend:** React, JavaScript, and Vite in `frontend/`
 - **Backend:** PHP and Laravel REST API in `backend/`
@@ -57,7 +47,7 @@ The Vite development server proxies API and authentication requests to Laravel. 
 
 ## Run locally
 
-Install PHP and Composer, Node.js and npm, and PostgreSQL. Use the PHP and Node versions supported by the project's dependency manifests and lockfiles. Run the following in PowerShell from the repository root.
+Install PHP and Composer, Node.js and npm, and PostgreSQL. Use the PHP and Node versions supported by the project's dependency manifests and lockfiles. Run the following in PowerShell from the project root (the `PropertyMaintenancePortal` folder).
 
 ### 1. Start Laravel
 
@@ -90,7 +80,7 @@ Laravel serves the API at `http://127.0.0.1:8000`. The demo requires a manager a
 
 ### 2. Start React
 
-Open another terminal at the repository root:
+Open another terminal at the project root:
 
 ```powershell
 cd frontend
@@ -104,7 +94,7 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 
 1. **Manager:** Create a tenant invitation for a unit and copy the link.
 2. **Tenant:** Open the link in a private browser window, create an account, and submit a request. Optionally attach an image up to 2 MB.
-3. **Manager:** Generate a technician invitation for the property. Open the link in a private window, create the technician account, then assign the submitted request to the new technician from the maintenance queue.
+3. **Manager:** Generate a technician invitation for the property. Use a separate browser profile to accept the technician invitation and keep the tenant and manager sessions independent. Then assign the request from the manager’s maintenance queue.
 4. **Technician:** Open the assigned request, start work, and mark it resolved with a repair note.
 5. **Manager:** Close the request. Review its history and confirm the tenant can see the final status.
 6. **Manager:** Create a separate test invitation and revoke it from the matching tenant or technician invitation history. Trying to accept that link should return HTTP `422`.
@@ -117,6 +107,8 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 
 ## API overview
 
+### Maintenance requests
+
 | Method and route | Purpose |
 | --- | --- |
 | `GET /api/maintenance-requests` | List the tenant's requests |
@@ -128,11 +120,21 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 | `PATCH /api/technician/maintenance-requests/{id}/resolve` | Resolve a request with a repair note |
 | `PATCH /api/manager/maintenance-requests/{id}/close` | Close a resolved request |
 | `GET /api/maintenance-requests/{id}/photo` | View a photo as an authorized user. Add `?download=1` to download it. |
+
+### Tenant onboarding
+
+| Method and route | Purpose |
+| --- | --- |
 | `GET /api/manager/units` | List the manager's units |
 | `GET /api/manager/tenant-invitations` | List invitation history |
 | `POST /api/manager/tenant-invitations` | Create a tenant invitation |
 | `POST /api/manager/tenant-invitations/{id}/revoke` | Revoke a pending invitation |
 | `POST /api/tenant-invitations/accept` | Accept an invitation and create a tenant account |
+
+### Technician onboarding and roster
+
+| Method and route | Purpose |
+| --- | --- |
 | `GET /api/manager/properties` | List managed properties for technician invitations and roster linking |
 | `GET /api/manager/technicians` | List technician–property links for managed properties |
 | `POST /api/manager/properties/{property}/technicians` | Link a technician already on the manager’s roster to another managed property. Accepts `technician_id` and returns `201` for a new link or `200` for an existing link. |
