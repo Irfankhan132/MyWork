@@ -1,6 +1,6 @@
 # Property Maintenance Portal
 
-A full-stack application for managing repairs across rental properties with PHP, React, Laravel, JavaScript, and PostgreSQL. Tenants report issues, managers assign work, and technicians document repairs. Each request keeps its optional photo, repair note, and status history together.
+A full-stack application for managing repairs across rental properties with React, Laravel, and PostgreSQL. Tenants report issues, managers assign work, and technicians document repairs. Each request keeps its optional photo, repair note, and status history together.
 
 ## Role-based workflows
 
@@ -144,6 +144,25 @@ Use `npm install` if the checkout has no npm lockfile. Open `http://localhost:51
 | `POST /api/technician-invitations/accept` | Create a technician account and link it to the invited property |
 
 ## Project status
+
+| Feature | Status | Scope |
+| --- | --- | --- |
+| Shared sign-in and role-based dashboards | Completed | Tenants, managers, and technicians sign in on the same page and open their own dashboards. |
+| Tenant request submission and tracking | Completed | Tenants report issues for their unit and follow the status and repair notes on their own requests. |
+| Photo attachments | Completed | Tenants can attach an optional photo. Authorized users can view or download it. |
+| Tenant invitations | Completed | Managers create unit-specific signup links and review or revoke pending invitations. Links expire after 48 hours and can be used once. |
+| Technician invitations | Completed | Managers invite technicians to a property. Accepting the invitation creates the account and its first property link. Managers can review invitation history and revoke pending links. |
+| Technician roster and multi-property linking | Completed | Managers can link an existing technician to additional properties they manage. |
+| Maintenance queue and technician assignment | Completed | Managers review requests across their properties and assign technicians linked to the property on each request. |
+| Technician work and manager closure | Completed | Technicians start assigned work and resolve it with a repair note. Managers review and close resolved requests. |
+| Request status history | Completed | Request cards show recorded status changes, who made them, and when. |
+| Priority and overdue tracking | Planned | Managers set a priority and optional due date, and identify overdue requests in the queue. |
+| Request comments | Planned | Tenants, managers, and assigned technicians can ask questions and share updates on a request. |
+| In-app notifications | Planned | Notify technicians of new assignments, tenants of status changes, and managers when requests are ready to close. |
+| Search and filters | Planned | Help managers find requests by property, unit, status, or technician. |
+| Reopen a resolved request | Planned | Allow managers to reopen a resolved request with a reason while preserving its repair note and status history. |
+
+### Manual verification
 
 The shared sign-in page and redesigned dashboards were manually verified in the browser with tenant, manager, and technician accounts. Each account opened its expected dashboard with the shared styling.
 
