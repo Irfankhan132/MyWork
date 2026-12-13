@@ -1,6 +1,6 @@
 # Property Maintenance Portal
 
-A full-stack application for managing repairs across rental properties with React, Laravel, and PostgreSQL. Tenants report issues, managers assign work, and technicians document repairs. Each request keeps its optional photo, repair note, and status history together.
+A full-stack application for managing repairs across rental properties with PHP, JavaScript, React, Laravel, and PostgreSQL. Tenants report issues, managers assign work, and technicians document repairs. Each request keeps its optional photo, repair note, and status history together.
 
 ## Role-based workflows
 
