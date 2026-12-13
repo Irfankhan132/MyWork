@@ -48,6 +48,7 @@ async function postWithCsrf(path, body, method = 'POST') {
 export default function App() {
   const [signedIn, setSignedIn] = useState(false)
   const [requests, setRequests] = useState(null)
+  const [queueStatus, setQueueStatus] = useState('all')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [isManager, setIsManager] = useState(false)
@@ -509,6 +510,11 @@ export default function App() {
     })
   }
 
+  const visibleRequests =
+    isManager && queueStatus !== 'all'
+      ? requests?.filter((request) => request.status === queueStatus)
+      : requests
+
   return (
     <main className={signedIn ? 'manager-dashboard' : 'sign-in-page'}>
       {!signedIn && (
@@ -607,13 +613,34 @@ export default function App() {
 
       {signedIn && (
         <section id={isManager ? 'manager-queue' : undefined} aria-label="Maintenance requests">
-          {signedIn && requests?.length === 0 && (
-            <p>No maintenance requests yet.</p>
+          {isManager && (
+            <div className="manager-panel">
+              <label htmlFor="queue-status">Filter by status</label>{' '}
+              <select
+                id="queue-status"
+                value={queueStatus}
+                onChange={(event) => setQueueStatus(event.target.value)}
+              >
+                <option value="all">All statuses</option>
+                <option value="submitted">Submitted</option>
+                <option value="assigned">Assigned</option>
+                <option value="in_progress">In progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
           )}
+          {signedIn && visibleRequests?.length === 0 && (
+            <p>
+              {requests?.length
+              ? 'No requests match this status.'
+              : 'No maintenance requests have been submitted yet.'}
+            </p>
+          )}          
 
-          {signedIn && requests?.length > 0 && (
+          {signedIn && visibleRequests?.length > 0 && (
             <ul className="request-list">
-              {requests.map((request) => (
+              {visibleRequests.map((request) => (
                 <li className="request-card" key={request.id}>
                   <h2>{request.title}</h2>
                   {(isManager || isTechnician) && <p>Unit: {request.unit_number}</p>}
