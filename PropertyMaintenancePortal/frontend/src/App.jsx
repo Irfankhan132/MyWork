@@ -49,6 +49,8 @@ export default function App() {
   const [signedIn, setSignedIn] = useState(false)
   const [requests, setRequests] = useState(null)
   const [queueStatus, setQueueStatus] = useState('all')
+  const [queueProperty, setQueueProperty] = useState('all')
+  const [queueProperties, setQueueProperties] = useState([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [isManager, setIsManager] = useState(false)
@@ -116,6 +118,24 @@ export default function App() {
     setIsManager(canManage)
     setIsTechnician(canWork)
     setRequests(body.data)
+    if (canManage) {
+      const propertiesResponse = await fetch('/api/manager/properties', options)
+
+      if (!propertiesResponse.ok) {
+        throw new Error('Could not load properties for the queue filter.')
+      }
+
+      const { data: properties } = await propertiesResponse.json()
+      setQueueProperties(properties)
+      setQueueProperty((selected) =>
+        properties.some((property) => String(property.id) === selected)
+          ? selected
+          : 'all',
+      )
+    } else {
+      setQueueProperties([])
+      setQueueProperty('all')
+    }
   }
 
   async function run(action) {
@@ -510,10 +530,15 @@ export default function App() {
     })
   }
 
-  const visibleRequests =
-    isManager && queueStatus !== 'all'
-      ? requests?.filter((request) => request.status === queueStatus)
-      : requests
+  const visibleRequests = isManager
+    ? requests?.filter((request) => {
+        const matchesStatus = queueStatus === 'all' || request.status === queueStatus
+        const matchesProperty =
+          queueProperty === 'all' || String(request.property_id) === queueProperty
+
+        return matchesStatus && matchesProperty
+      })
+    : requests
 
   return (
     <main className={signedIn ? 'manager-dashboard' : 'sign-in-page'}>
@@ -627,6 +652,20 @@ export default function App() {
                 <option value="in_progress">In progress</option>
                 <option value="resolved">Resolved</option>
                 <option value="closed">Closed</option>
+              </select>
+              {' '}
+              <label htmlFor="queue-property">Filter by property</label>{' '}
+              <select
+                id="queue-property"
+                value={queueProperty}
+                onChange={(event) => setQueueProperty(event.target.value)}
+              >
+                <option value="all">All properties</option>
+                {queueProperties.map((property) => (
+                  <option key={property.id} value={String(property.id)}>
+                    {property.name} (#{property.id})
+                  </option>
+                ))}
               </select>
             </div>
           )}
