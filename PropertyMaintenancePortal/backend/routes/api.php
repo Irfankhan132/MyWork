@@ -62,6 +62,12 @@ Route::post('/manager/properties/{property}/technicians', [
 ])->whereNumber('property')
     ->middleware('auth:sanctum');
 
+Route::delete('/manager/properties/{property}/technicians/{technician}', [
+    ManagerTechnicianController::class, 'destroy',
+])->whereNumber('property')
+    ->whereNumber('technician')
+    ->middleware('auth:sanctum');
+
 
 Route::get('/manager/properties', [ManagerTechnicianController::class, 'properties'])
     ->middleware('auth:sanctum');

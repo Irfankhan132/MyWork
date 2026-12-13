@@ -86,4 +86,38 @@ class ManagerTechnicianController extends Controller
             'technician_id' => $technicianId,
         ], $inserted ? 201 : 200);
     }
+
+    public function destroy(Request $request, int $property, int $technician)
+    {
+        return DB::transaction(function () use ($request, $property, $technician) {
+            $managedProperty = DB::table('properties')
+                ->where('id', $property)
+                ->where('manager_id', $request->user()->id)
+                ->lockForUpdate()
+                ->first();
+
+            abort_unless($managedProperty, 404, 'Property not found.');
+
+            $hasActiveRequests = DB::table('maintenance_requests as reports')
+                ->join('tenancies', 'tenancies.id', '=', 'reports.tenancy_id')
+                ->join('units', 'units.id', '=', 'tenancies.unit_id')
+                ->where('units.property_id', $property)
+                ->where('reports.technician_id', $technician)
+                ->whereIn('reports.status', ['assigned', 'in_progress'])
+                ->exists();
+
+            if ($hasActiveRequests) {
+                return response()->json([
+                    'message' => 'This technician has assigned or in-progress requests at this property. Resolve those requests before unlinking.',
+                ], 409);
+            }
+
+            DB::table('property_technicians')
+                ->where('property_id', $property)
+                ->where('technician_id', $technician)
+                ->delete();
+
+            return response()->noContent();
+        });
+    }
 }

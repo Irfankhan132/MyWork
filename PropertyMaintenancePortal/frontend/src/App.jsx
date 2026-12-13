@@ -361,6 +361,33 @@ export default function App() {
     })
   }
 
+  function unlinkTechnicianFromProperty(technician) {
+    const {
+      technician_id: technicianId,
+      technician_name: technicianName,
+      property_id: propertyId,
+      property_name: propertyName,
+    } = technician
+
+    const propertyLabel = propertyName
+      ? `${propertyName} (#${propertyId})`
+      : `Property #${propertyId}`
+
+    if (!window.confirm(`Unlink ${technicianName} from ${propertyLabel}?`)) {
+      return
+    }
+
+    return run(async () => {
+      await postWithCsrf(
+        `/api/manager/properties/${propertyId}/technicians/${technicianId}`,
+        {},
+        'DELETE',
+      )
+
+      await Promise.all([loadTechnicianRoster(), loadRequests()])
+    })
+  }
+
   function revokeTechnicianInvitation(invitation) {
     const confirmed = window.confirm(
       `Revoke the technician invitation for ${invitation.email} at ${invitation.property_name}?`,
@@ -742,6 +769,7 @@ export default function App() {
                 <tr>
                   <th scope="col">Technician</th>
                   <th scope="col">Property</th>
+                  <th scope="col">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -752,6 +780,15 @@ export default function App() {
                       {technician.property_name
                         ? `${technician.property_name} (#${technician.property_id})`
                         : `Property #${technician.property_id}`}
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => unlinkTechnicianFromProperty(technician)}
+                      >
+                        Unlink
+                      </button>
                     </td>
                   </tr>
                 ))}
