@@ -6,7 +6,7 @@ This project combines data profiling, cleaning, identifier reconciliation, RDF s
 
 The current implementation contains **174,867 RDF triples**, representing **1,000 movies**, their connected entities and roles, and selected user ratings.
 
-> **Status:** RDF construction, validation, GraphDB import, and a collection of 16 SPARQL queries are completed for the selected scope. Query results have been exported as CSV files. Independent evaluation of all query answers and a natural-language question-answering application remain future work.
+> **Status:** RDF construction, validation, GraphDB import, and a collection of 16 SPARQL queries are completed for the selected scope. Query results have been exported as CSV files. All 16 queries now have documented evaluation checks: **14 passed, 2 partial passes, 0 failed, and 0 pending**. The evaluation notebook was rerun successfully after restarting the kernel. Natural-language question answering remains future work.
 
 ## Table of Contents
 
@@ -23,6 +23,7 @@ The current implementation contains **174,867 RDF triples**, representing **1,00
 - [Getting Started](#getting-started)
 - [Generated Outputs](#generated-outputs)
 - [GraphDB and SPARQL Queries](#graphdb-and-sparql-queries)
+- [SPARQL Result Evaluation](#sparql-result-evaluation)
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
 - [Future Research Directions](#future-research-directions)
@@ -342,6 +343,10 @@ The current implementation follows a notebook-based workflow:
 KG_Constructions/
 ├── README.md
 ├── 01_data_inspection.ipynb
+├── 02_sparql_evaluation.ipynb
+├── evaluation/
+│   ├── sparql_evaluation_summary.csv
+│   └── Per-query comparison CSV reports
 ├── dataset/
 │   └── Downloaded source CSV files
 ├── queries/
@@ -352,7 +357,7 @@ KG_Constructions/
 │   ├── findClasses.rq
 │   ├── findProperties.rq
 │   └── Results/
-│       └── query-result_2.csv ... query-result_16.csv
+│       └── query-result_1.csv ... query-result_16.csv
 └── rdf/
     ├── movie_schema.ttl
     ├── sample_movie.ttl
@@ -365,7 +370,7 @@ KG_Constructions/
     └── Selection, mapping-review, and verification CSV files
 ```
 
-The notebook contains the preparation, conversion, and validation steps. Refactoring into separate pipeline modules is planned.
+The first notebook contains preparation, conversion, and validation. The second notebook evaluates the saved SPARQL exports. Refactoring into separate pipeline modules is planned.
 
 ## Getting Started
 
@@ -465,7 +470,7 @@ Open a saved query from [queries/](queries/), paste its contents into the GraphD
 | [02](queries/02_list_movies.rq) | Movie titles, release dates, and runtimes | OPTIONAL and ordering |
 | [03](queries/03_movies_by_genre.rq) | Movie counts per genre | Joins and GROUP BY |
 | [04](queries/04_movie_cast_and_characters.rq) | Movie cast and character names | Role joins and OPTIONAL |
-| [05](queries/05_movie_directors.rq) | Movie directors | Job matching and DISTINCT |
+| [05](queries/05_movie_directors.rq) | Movie directors | Job matching and role joins |
 | [06](queries/06_actors_by_movie_count.rq) | Actors ranked by distinct movie count | COUNT DISTINCT |
 | [07](queries/07_movies_with_shared_actors.rq) | Movie pairs sharing actors | Self-joins, FILTER, and HAVING |
 | [08](queries/08_production_companies_by_movie_count.rq) | Companies ranked by movie count | Aggregation |
@@ -482,7 +487,7 @@ The supporting queries [findClasses.rq](queries/findClasses.rq) and [findPropert
 
 ### Saved Results and Interpretation
 
-CSV exports are stored in [queries/Results/](queries/Results/), using filenames such as `query-result_2.csv` through `query-result_16.csv`. The current file inventory does not include a separate CSV export for query 01; its class counts are documented above.
+CSV exports for all 16 queries are stored in [queries/Results/](queries/Results/), named `query-result_1.csv` through `query-result_16.csv`. Query 5 currently uses `LIMIT 70`; the other saved queries retain their own filters and limits.
 
 Interpret the results within the selected scope:
 
@@ -494,7 +499,61 @@ Interpret the results within the selected scope:
 - Query 16 requires both Comedy and Drama through matching patterns; SPARQL has no `INTERSECT` keyword.
 - Saved CSV files reflect the query's filters, ordering, and any `LIMIT`; they are not necessarily full graph exports.
 
-Query execution and result export demonstrate working retrieval. Independently comparing every result with expected source-derived answers remains a planned evaluation step.
+The exported results are evaluated in the separate notebook described below. Successful execution alone is not treated as evidence of answer correctness.
+
+## SPARQL Result Evaluation
+
+The [evaluation notebook](02_sparql_evaluation.ipynb) compares GraphDB CSV exports with reconstructed expectations. All 16 queries have documented checks: **14 passed, 2 partial passes, 0 failed, and 0 pending**. Restarting the kernel and running all cells reproduced these totals.
+
+“Passed” refers to the stated scope for that query, not verification of every possible property of its output. Query 1 checks import consistency against the local Turtle file using direct RDFLib triple iteration without inference. The other checks reconstruct expectations from source CSVs and saved preparation artifacts, including the selected movie IDs/titles and prepared ratings. These checks assess agreement with those references, not independent real-world factual accuracy.
+
+### Evaluation Results
+
+| Query | Status | Compared groups or rows | Verified scope and exclusions | Report |
+|---|---|---:|---|---|
+| 01 | Passed | 11 | Class URIs, explicit instance counts, and order against the local Turtle file; import consistency | [CSV](evaluation/01_class_count_comparison.csv) |
+| 02 | Passed | 20 | Movie URIs, saved selection titles, source release dates, numeric runtimes and missing values, first-20 selection, and order | [CSV](evaluation/02_movie_list_comparison.csv) |
+| 03 | Passed | 20 | Genre URIs, labels, and distinct movie counts; exact group coverage | [CSV](evaluation/03_genre_count_comparison.csv) |
+| 04 | Partial pass | 50 | Returned movie–actor–character combinations, saved titles, and source actor names; multiplicity, selection, and order unchecked | [CSV](evaluation/04_returned_cast_character_comparison.csv) |
+| 05 | Partial pass | 70 | Returned movie–director URI relationships exist in source credits; titles, names, multiplicity, selection, and order unchecked | [CSV](evaluation/05_returned_director_membership_comparison.csv) |
+| 06 | Passed | 20 | Actor URIs, names, distinct movie counts, top-20 selection, and order | [CSV](evaluation/06_actor_ranking_comparison.csv) |
+| 07 | Passed | 20 | Movie URI pairs, distinct shared-actor counts, top-20 selection, and order; titles unchecked | [CSV](evaluation/07_shared_actor_ranking_comparison.csv) |
+| 08 | Passed | 20 | Company URIs, names, distinct movie counts, top-20 selection, and order | [CSV](evaluation/08_company_ranking_comparison.csv) |
+| 09 | Passed | 20 | Country–language URI pairs, distinct movie counts, top-20 selection, and order; labels unchecked | [CSV](evaluation/09_country_language_ranking_comparison.csv) |
+| 10 | Passed | 36 | Movie and keyword URIs, saved titles, keyword names, case-insensitive substring filtering, LIMIT 50 selection, and order | [CSV](evaluation/10_keyword_search_comparison.csv) |
+| 11 | Passed | 202 | Rated-movie URI coverage, exact rating counts, and average scores within absolute tolerance 1e-12; titles and order unchecked | [CSV](evaluation/11_rating_statistics_comparison.csv) |
+| 12 | Passed | 20 | Top-20 movie URI selection and order, exact counts, and averages within absolute tolerance 1e-12; titles unchecked | [CSV](evaluation/12_top_rated_movies_comparison.csv) |
+| 13 | Passed | 798 | Exact movie URI set for movies without imported ratings; titles and order unchecked | [CSV](evaluation/13_movies_without_ratings_comparison.csv) |
+| 14 | Passed | 100 | Exact movie–person URI pair set for acting and directing the same movie; titles, names, and order unchecked | [CSV](evaluation/14_actor_director_pairs_comparison.csv) |
+| 15 | Passed | 50 | Movie and person URIs, saved titles, source names, participation types, first-50 selection, and order for UNION | [CSV](evaluation/15_union_participation_comparison.csv) |
+| 16 | Passed | 94 | Exact movie URI set for Comedy-and-Drama intersection; titles and order unchecked | [CSV](evaluation/16_genre_intersection_comparison.csv) |
+
+The [evaluation summary](evaluation/sparql_evaluation_summary.csv) records each query's status, scope, number of compared groups, comparison rule, and report filename. Detailed reports are saved in [evaluation/](evaluation/).
+
+### Comparison Methods
+
+- Exact outer comparisons detect missing and unexpected genre or class groups.
+- Exact URI sets check unrated movies, actor/director pairs, and genre intersection membership.
+- Position-by-position comparisons check the evaluated rankings and result limits.
+- Distinct source relationships prevent repeated credits from inflating distinct-actor or movie counts.
+- Rating counts are compared exactly; decimal averages use an absolute tolerance of `1e-12`.
+- Returned-row membership checks for Queries 4 and 5 verify supported answers but do not establish completeness, multiplicity, or correct limited-result selection.
+
+For example, Query 11 matched all **2,463 ratings across 202 movies**, Query 13 matched **798 movies without imported ratings**, and Query 16 matched **94 movies in both Comedy and Drama**. Query 10 returned **36** matching rows despite a limit of 50.
+
+### Reproducing the Evaluation
+
+1. Run the construction workflow and retain its selection, prepared ratings, and final Turtle export.
+2. Import the final Turtle file into GraphDB and execute the saved queries using explicit statements.
+3. Export every query result as CSV into `queries/Results/`, using `query-result_1.csv` through `query-result_16.csv`. Preserve export order and match each export to the saved query version.
+4. Open `02_sparql_evaluation.ipynb` and select the project's `.venv` kernel.
+5. Set `project_folder` to the checkout location. The development path was `D:\numan\MyWork\KG_Constructions`.
+6. Keep the final summary cell after all comparison cells, then restart the kernel and run all cells in order.
+7. Review assertions, per-query reports, and the final summary; save the executed notebook.
+
+### Remaining Evaluation Work
+
+Queries 4 and 5 remain partial. Their returned relationships passed, but complete verification requires reproducing role-level multiplicity, all relevant labels, ordering, and the limited-result boundary. Query 4 orders partly by a role URI that is not included in its CSV projection. Selected field and ordering exclusions for other queries are listed explicitly above. Query 1's count agreement does not prove complete graph equivalence or source-to-RDF fidelity.
 
 ## Limitations
 
@@ -506,7 +565,9 @@ Query execution and result export demonstrate working retrieval. Independently c
 - The schema uses custom RDF/RDFS terms; alignment with established vocabularies is future work.
 - Large-scale runtime and memory usage have not been benchmarked.
 - Dependency versions have not yet been pinned.
-- GraphDB storage and SPARQL queries are implemented; independent answer evaluation and natural-language question answering remain future work.
+- All 16 SPARQL queries have scoped evaluation checks; Queries 4 and 5 retain partial coverage, and some other checks exclude labels or ordering as documented.
+- Query 1 uses the local RDF export as its reference, rather than independently reconstructed source counts.
+- Natural-language question answering remains future work.
 - Queries using `LIMIT` export only the requested portion of the results.
 - Some people have multiple preserved name labels, which can produce multiple rows per person.
 - Missing ratings indicate absence from the imported subset, not absence of ratings in the original sources or the real world.
@@ -528,7 +589,10 @@ Query execution and result export demonstrate working retrieval. Independently c
 | Explicit triple and class-count verification in GraphDB | Passed |
 | 16 SPARQL queries and vocabulary-discovery queries | Implemented |
 | Query execution and CSV result exports | Completed |
-| Independent evaluation of all query answers | Planned |
+| Scoped SPARQL result evaluation and CSV comparison reports | 14 passed; 2 partial passes; 0 failed; 0 pending |
+| Evaluation notebook restart and Run All | Passed |
+| Complete role-level evaluation of Queries 4 and 5 | Planned |
+| Additional field coverage for scoped checks | Planned |
 | Pipeline modularization | Planned |
 | Dependency pinning | Planned |
 | Natural-language question answering | Future extension |
@@ -537,7 +601,7 @@ Query execution and result export demonstrate working retrieval. Independently c
 
 ### Structured Retrieval
 
-Extend the existing 16-query collection and compare results with independently prepared expected answers. Record correctness, execution time, and coverage without treating successful execution alone as evidence of answer correctness.
+Extend the evaluated 16-query collection, complete the partial checks for Queries 4 and 5, and cover currently excluded labels and ordering where appropriate. Add execution-time benchmarks and broader coverage tests. Preserve the distinction between source-derived checks and local-RDF import consistency; successful execution alone does not establish answer correctness.
 
 ### Semantic Interoperability
 
@@ -575,7 +639,7 @@ The report is organized into three main chapters:
 2. **RDF Knowledge Graph Construction and Validation**
 3. **SPARQL Querying and Knowledge Retrieval**
 
-The first two chapters document data preparation, construction, and validation. The third documents GraphDB setup, the implemented SPARQL questions, saved results, and their interpretation. Independent evaluation of all query answers remains future work.
+The first two chapters document data preparation, construction, and validation. The third documents GraphDB setup, the implemented SPARQL questions, saved results, and their interpretation, together with the scoped evaluation methods, comparison reports, and remaining limitations.
 
 A future chapter may address natural-language question answering.
 
