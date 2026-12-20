@@ -1,0 +1,14 @@
+# Which production companies are associated with the most movies in our selected dataset?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT ?company ?companyName (COUNT(DISTINCT ?movie) AS ?movieCount) 
+FROM <http://www.ontotext.com/explicit> 
+WHERE { 
+    ?movie a ex:Movie ; 
+           ex:producedBy ?company . 
+    ?company rdfs:label ?companyName . 
+} 
+GROUP BY ?company ?companyName 
+ORDER BY DESC(?movieCount) LCASE(STR(?companyName)) STR(?company) 
+LIMIT 20 

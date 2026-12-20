@@ -1,0 +1,15 @@
+# What is the average user rating for each rated movie, and how many ratings does it have?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT ?movie ?title (COUNT(?rating) AS ?ratingCount) (AVG(?score) AS ?averageRating)
+FROM <http://www.ontotext.com/explicit> # Query explicitly stored statements in GraphDB.
+WHERE {
+    ?rating a ex:Rating ; 
+            ex:ratedMovie ?movie ; 
+            ex:ratingValue ?score . 
+    ?movie a ex:Movie ; 
+           rdfs:label ?title . 
+} 
+GROUP BY ?movie ?title
+ORDER BY DESC(?ratingCount) STR(?movie) # Show movies with the most ratings first.

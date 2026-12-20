@@ -1,0 +1,19 @@
+# Which people acted in and directed the same movie?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT DISTINCT ?movie ?title ?person ?personName
+FROM <http://www.ontotext.com/explicit> 
+WHERE {
+    ?actingRole a ex:ActingRole ; 
+                ex:inMovie ?movie ;
+                ex:heldBy ?person .
+    ?directingRole a ex:CrewRole ;
+                   ex:job "Director" ;
+                   ex:inMovie ?movie ; 
+                   ex:heldBy ?person .
+    ?movie a ex:Movie ;
+           rdfs:label ?title .
+    ?person rdfs:label ?personName .
+}
+ORDER BY LCASE(STR(?title)) STR(?movie) LCASE(STR(?personName)) STR(?person)

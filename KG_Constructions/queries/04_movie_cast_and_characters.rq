@@ -1,0 +1,15 @@
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT ?movie ?title ?actor ?actorName ?character
+FROM <http://www.ontotext.com/explicit>
+WHERE {
+    ?role a ex:ActingRole ; # Find an acting-role resource.
+          ex:inMovie ?movie ; # Identify the movie associated with the role.
+          ex:heldBy ?actor . # Identify the person performing the role.
+    ?movie rdfs:label ?title . # Retrieve the movie's title.
+    ?actor rdfs:label ?actorName . # Retrieve the actor's name.
+    OPTIONAL { ?role ex:characterName ?character . } # Retrieve the character when supplied.
+}
+ORDER BY LCASE(STR(?title)) STR(?movie) STR(?actor) STR(?role) ?actorName # Sort the results consistently.
+LIMIT 50

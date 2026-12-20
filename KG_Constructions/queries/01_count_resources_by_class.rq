@@ -1,0 +1,16 @@
+# how many resources belong to each class
+
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> # Define the RDF namespace.
+SELECT ?class (COUNT(DISTINCT ?resource) AS ?count)
+FROM <http://www.ontotext.com/explicit>
+WHERE {
+    VALUES ?class {
+        ex:Movie ex:Person ex:ActingRole ex:CrewRole
+        ex:Genre ex:Company ex:Country ex:Language ex:Keyword
+        ex:User ex:Rating
+    }
+    ?resource rdf:type ?class
+}
+group by ?class
+order by ?class

@@ -1,0 +1,7 @@
+SELECT ?class (COUNT(DISTINCT ?resource) AS ?instances) # Count resources per class.
+FROM <http://www.ontotext.com/explicit> # Inspect explicit statements in GraphDB.
+WHERE { # Begin the query pattern.
+    ?resource <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?class . # Discover class assignments.
+} # End the query pattern.
+GROUP BY ?class # Count resources separately for each class.
+ORDER BY DESC(?instances) ?class # Show the most populated classes first.

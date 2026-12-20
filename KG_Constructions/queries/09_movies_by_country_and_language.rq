@@ -1,0 +1,15 @@
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT ?country ?countryName ?language ?languageName (COUNT(DISTINCT ?movie) AS ?movieCount)
+FROM <http://www.ontotext.com/explicit>
+WHERE {
+    ?movie a ex:Movie ;
+           ex:productionCountry ?country ; 
+           ex:spokenLanguage ?language .
+    OPTIONAL { ?country rdfs:label ?countryName . } 
+    OPTIONAL { ?language rdfs:label ?languageName . } 
+}
+GROUP BY ?country ?countryName ?language ?languageName # Count movies for each country-language combination.
+ORDER BY DESC(?movieCount) STR(?country) STR(?language) # Show the most frequent combinations first.
+LIMIT 20

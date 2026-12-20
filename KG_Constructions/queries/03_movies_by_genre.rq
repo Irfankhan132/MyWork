@@ -1,0 +1,14 @@
+# How many movies belong to each genre
+
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+select ?genre ?genreName (COUNT (DISTINCT ?movie) as ?titalMovies)
+FROM <http://www.ontotext.com/explicit> # Query explicitly stored statements in GraphDB.
+where {
+    ?movie a ex:Movie;
+           ex:hasGenre ?genre.
+    ?genre rdfs:label ?genreName
+}
+group by ?genre ?genreName #Calculate a count for each genre
+order by desc(?titalMovies) ?genreName

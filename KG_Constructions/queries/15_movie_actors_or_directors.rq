@@ -1,0 +1,27 @@
+# Who participated in each movie as an actor or a director?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT DISTINCT ?movie ?title ?person ?personName ?participation
+FROM <http://www.ontotext.com/explicit>
+WHERE {
+    { # Begin the acting branch.
+        ?role a ex:ActingRole ; 
+              ex:inMovie ?movie ; 
+              ex:heldBy ?person .
+        BIND("Actor" AS ?participation)
+    } # End the acting branch.
+    UNION # Combine matches from either branch.
+    { # Begin the directing branch.
+        ?role a ex:CrewRole ;
+              ex:job "Director" ;
+              ex:inMovie ?movie ;
+              ex:heldBy ?person .
+        BIND("Director" AS ?participation)
+    } # End the directing branch.
+    ?movie a ex:Movie ; 
+           rdfs:label ?title . 
+    ?person rdfs:label ?personName .
+}
+ORDER BY LCASE(STR(?title)) STR(?movie) ?participation LCASE(STR(?personName)) STR(?person)
+LIMIT 50

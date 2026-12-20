@@ -1,0 +1,13 @@
+# Which movies belong to both the Comedy and Drama genres?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT DISTINCT ?movie ?title 
+FROM <http://www.ontotext.com/explicit> # Query explicitly stored statements.
+WHERE { 
+    ?movie a ex:Movie ; # Find resources classified as movies.
+           rdfs:label ?title ; # Retrieve each movie's title.
+           ex:hasGenre <https://example.org/moviekg/resource/genre/35> ; # Require Comedy.
+           ex:hasGenre <https://example.org/moviekg/resource/genre/18> . # Also require Drama.
+}
+ORDER BY LCASE(STR(?title)) STR(?movie)

@@ -1,0 +1,23 @@
+# Which pairs of movies share the most actors?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT ?movie1 ?title1 ?movie2 ?title2 (COUNT(DISTINCT ?actor) AS ?sharedActors)
+FROM <http://www.ontotext.com/explicit>
+WHERE {
+    ?role1 a ex:ActingRole ;
+           ex:inMovie ?movie1 ; 
+           ex:heldBy ?actor . 
+    ?role2 a ex:ActingRole ; 
+           ex:inMovie ?movie2 ;
+           ex:heldBy ?actor . 
+    FILTER(STR(?movie1) < STR(?movie2)) 
+    ?movie1 a ex:Movie ; 
+            rdfs:label ?title1 .
+    ?movie2 a ex:Movie ; 
+            rdfs:label ?title2 .
+}
+GROUP BY ?movie1 ?title1 ?movie2 ?title2
+HAVING(COUNT(DISTINCT ?actor) >= 2) # Keep pairs sharing at least two distinct actors.
+ORDER BY DESC(?sharedActors) STR(?movie1) STR(?movie2)
+LIMIT 20

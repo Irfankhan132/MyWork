@@ -1,0 +1,18 @@
+# Who directed each movie?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+select ?movie ?title ?director ?directorName 
+FROM <http://www.ontotext.com/explicit>
+where { 
+	?role a ex:CrewRole ;
+       ex:job "Director";
+       ex:inMovie ?movie;
+       ex:heldBy ?director.
+    ?movie a ex:Movie;
+           rdfs:label ?title.
+    ?director rdfs:label ?directorName
+}
+ORDER BY LCASE(STR(?title)) STR(?movie) LCASE(STR(?directorName)) STR(?director) # Sort by movie title, then director name.
+
+limit 70 

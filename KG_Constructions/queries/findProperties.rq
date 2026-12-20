@@ -1,0 +1,7 @@
+SELECT ?property (COUNT(*) AS ?uses) # Show each property and its statement count.
+FROM <http://www.ontotext.com/explicit> # Inspect explicit statements in GraphDB.
+WHERE { # Begin the query pattern.
+    ?subject ?property ?object . # Discover properties directly from the data.
+} # End the query pattern.
+GROUP BY ?property # Count statements separately for each property.
+ORDER BY DESC(?uses) ?property # Show the most frequently used properties first.

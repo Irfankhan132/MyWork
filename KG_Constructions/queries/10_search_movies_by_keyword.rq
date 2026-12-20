@@ -1,0 +1,16 @@
+# Which movies have a keyword containing a chosen search term?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT DISTINCT ?movie ?title ?keyword ?keywordName
+FROM <http://www.ontotext.com/explicit> # Query explicitly stored statements in GraphDB.
+WHERE { 
+    VALUES ?searchTerm { "love" } 
+    ?movie a ex:Movie ; 
+           rdfs:label ?title ; 
+           ex:hasKeyword ?keyword . 
+    ?keyword rdfs:label ?keywordName .
+    FILTER(CONTAINS(LCASE(STR(?keywordName)), LCASE(STR(?searchTerm)))) # Match keyword names containing the search text.
+} 
+ORDER BY LCASE(STR(?title)) STR(?movie) LCASE(STR(?keywordName)) STR(?keyword) # Sort by movie title, then keyword.
+LIMIT 50

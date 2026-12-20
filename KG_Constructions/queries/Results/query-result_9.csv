@@ -1,0 +1,21 @@
+country,countryName,language,languageName,movieCount
+https://example.org/moviekg/resource/country/US,United States of America,https://example.org/moviekg/resource/language/en,English,452
+https://example.org/moviekg/resource/country/GB,United Kingdom,https://example.org/moviekg/resource/language/en,English,78
+https://example.org/moviekg/resource/country/FR,France,https://example.org/moviekg/resource/language/fr,Français,64
+https://example.org/moviekg/resource/country/CA,Canada,https://example.org/moviekg/resource/language/en,English,31
+https://example.org/moviekg/resource/country/US,United States of America,https://example.org/moviekg/resource/language/es,Español,31
+https://example.org/moviekg/resource/country/IT,Italy,https://example.org/moviekg/resource/language/it,Italiano,30
+https://example.org/moviekg/resource/country/DE,Germany,https://example.org/moviekg/resource/language/en,English,29
+https://example.org/moviekg/resource/country/JP,Japan,https://example.org/moviekg/resource/language/ja,日本語,29
+https://example.org/moviekg/resource/country/DE,Germany,https://example.org/moviekg/resource/language/de,Deutsch,27
+https://example.org/moviekg/resource/country/US,United States of America,https://example.org/moviekg/resource/language/de,Deutsch,26
+https://example.org/moviekg/resource/country/US,United States of America,https://example.org/moviekg/resource/language/fr,Français,26
+https://example.org/moviekg/resource/country/FR,France,https://example.org/moviekg/resource/language/en,English,25
+https://example.org/moviekg/resource/country/RU,Russia,https://example.org/moviekg/resource/language/ru,Pусский,21
+https://example.org/moviekg/resource/country/HK,Hong Kong,https://example.org/moviekg/resource/language/zh,普通话,14
+https://example.org/moviekg/resource/country/FR,France,https://example.org/moviekg/resource/language/de,Deutsch,13
+https://example.org/moviekg/resource/country/AU,Australia,https://example.org/moviekg/resource/language/en,English,12
+https://example.org/moviekg/resource/country/HK,Hong Kong,https://example.org/moviekg/resource/language/cn,广州话 / 廣州話,12
+https://example.org/moviekg/resource/country/JP,Japan,https://example.org/moviekg/resource/language/en,English,12
+https://example.org/moviekg/resource/country/FI,Finland,https://example.org/moviekg/resource/language/fi,suomi,11
+https://example.org/moviekg/resource/country/US,United States of America,https://example.org/moviekg/resource/language/it,Italiano,11

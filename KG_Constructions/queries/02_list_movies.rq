@@ -1,0 +1,13 @@
+# retrieve movie titles, release dates, and runtimes.
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+select ?movie ?title ?releaseDate ?runtimeMinutes
+FROM <http://www.ontotext.com/explicit> # Query explicitly stored statements.
+where { 
+	?movie a ex:Movie;
+        rdfs:label ?title.
+    OPTIONAL { ?movie ex:releaseDate ?releaseDate .}
+    OPTIONAL { ?movie ex:runtimeMinutes ?runtimeMinutes .}
+}
+order by LCASE(STR(?title)) STR(?movie) # sort by title, then movie URI
+limit 20

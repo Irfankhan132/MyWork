@@ -1,0 +1,203 @@
+movie,title,ratingCount,averageRating
+https://example.org/moviekg/resource/movie/680,Pulp Fiction,324,4.256172839506172839506173
+https://example.org/moviekg/resource/movie/278,The Shawshank Redemption,311,4.487138263665594855305466
+https://example.org/moviekg/resource/movie/9350,Cliffhanger,106,3.084905660377358490566038
+https://example.org/moviekg/resource/movie/861,Total Recall,104,3.5625
+https://example.org/moviekg/resource/movie/497,The Green Mile,103,3.922330097087378640776699
+https://example.org/moviekg/resource/movie/36658,X2,81,3.617283950617283950617284
+https://example.org/moviekg/resource/movie/1813,The Devil's Advocate,60,3.458333333333333333333333
+https://example.org/moviekg/resource/movie/11862,Father of the Bride Part II,56,3.267857142857142857142857
+https://example.org/moviekg/resource/movie/4806,Runaway Bride,45,2.811111111111111111111111
+https://example.org/moviekg/resource/movie/8193,Napoleon Dynamite,45,3.133333333333333333333333
+https://example.org/moviekg/resource/movie/10218,Swingers,42,4.22619047619047619047619
+https://example.org/moviekg/resource/movie/11360,Dumbo,42,3.702380952380952380952381
+https://example.org/moviekg/resource/movie/1715,The Cider House Rules,39,3.24358974358974358974359
+https://example.org/moviekg/resource/movie/617,Wild Things,39,3.230769230769230769230769
+https://example.org/moviekg/resource/movie/10608,Bob Roberts,31,3.580645161290322580645161
+https://example.org/moviekg/resource/movie/16619,Ordinary People,31,3.887096774193548387096774
+https://example.org/moviekg/resource/movie/841,Dune,30,3.083333333333333333333333
+https://example.org/moviekg/resource/movie/9099,Sgt. Bilko,29,2.758620689655172413793103
+https://example.org/moviekg/resource/movie/293,A River Runs Through It,28,3.589285714285714285714286
+https://example.org/moviekg/resource/movie/1365,Monster's Ball,27,3.277777777777777777777778
+https://example.org/moviekg/resource/movie/4234,Scream 3,27,2.814814814814814814814815
+https://example.org/moviekg/resource/movie/4808,Charade,27,4.111111111111111111111111
+https://example.org/moviekg/resource/movie/19,Metropolis,26,3.980769230769230769230769
+https://example.org/moviekg/resource/movie/1911,The 13th Warrior,25,2.9
+https://example.org/moviekg/resource/movie/253,Live and Let Die,24,3.625
+https://example.org/moviekg/resource/movie/9531,Superman III,24,2.270833333333333333333333
+https://example.org/moviekg/resource/movie/10647,Pay It Forward,23,2.956521739130434782608696
+https://example.org/moviekg/resource/movie/6068,Six Days Seven Nights,23,2.913043478260869565217391
+https://example.org/moviekg/resource/movie/10535,Spy Hard,22,2.681818181818181818181818
+https://example.org/moviekg/resource/movie/9267,And Now for Something Completely Different,22,4.090909090909090909090909
+https://example.org/moviekg/resource/movie/10474,The Basketball Diaries,21,3.642857142857142857142857
+https://example.org/moviekg/resource/movie/1371,Rocky III,21,3.071428571428571428571429
+https://example.org/moviekg/resource/movie/1677,Ray,21,3.952380952380952380952381
+https://example.org/moviekg/resource/movie/59436,Midnight in Paris,21,3.928571428571428571428571
+https://example.org/moviekg/resource/movie/11873,The Color of Money,17,3.823529411764705882352941
+https://example.org/moviekg/resource/movie/9442,Dead Men Don't Wear Plaid,15,3.366666666666666666666667
+https://example.org/moviekg/resource/movie/10835,The Killer,14,4.214285714285714285714286
+https://example.org/moviekg/resource/movie/17917,Oliver!,14,3.571428571428571428571429
+https://example.org/moviekg/resource/movie/4485,Diva,14,4.285714285714285714285714
+https://example.org/moviekg/resource/movie/8677,The Bourne Identity,13,3.961538461538461538461538
+https://example.org/moviekg/resource/movie/99861,Avengers: Age of Ultron,13,3.884615384615384615384615
+https://example.org/moviekg/resource/movie/11673,Cyrano de Bergerac,11,4.0
+https://example.org/moviekg/resource/movie/25010,The Flamingo Kid,10,3.5
+https://example.org/moviekg/resource/movie/76726,Chronicle,10,3.2
+https://example.org/moviekg/resource/movie/12277,Undercover Brother,9,3.444444444444444444444444
+https://example.org/moviekg/resource/movie/14742,Night Shift,9,3.333333333333333333333333
+https://example.org/moviekg/resource/movie/17006,I'm Gonna Git You Sucka,9,3.444444444444444444444444
+https://example.org/moviekg/resource/movie/911,The Bank Dick,9,3.944444444444444444444444
+https://example.org/moviekg/resource/movie/9300,Orlando,9,3.111111111111111111111111
+https://example.org/moviekg/resource/movie/1579,Apocalypto,8,4.0
+https://example.org/moviekg/resource/movie/16769,Coal Miner's Daughter,8,3.1875
+https://example.org/moviekg/resource/movie/36492,Carnal Knowledge,8,4.4375
+https://example.org/moviekg/resource/movie/823,Jin-Roh: The Wolf Brigade,8,3.6875
+https://example.org/moviekg/resource/movie/82702,How to Train Your Dragon 2,8,4.125
+https://example.org/moviekg/resource/movie/10868,The Accused,7,3.785714285714285714285714
+https://example.org/moviekg/resource/movie/28569,Splendor in the Grass,7,3.928571428571428571428571
+https://example.org/moviekg/resource/movie/547,The Horse Whisperer,7,3.0
+https://example.org/moviekg/resource/movie/77469,Your Friends & Neighbors,7,3.928571428571428571428571
+https://example.org/moviekg/resource/movie/18148,Tokyo Story,6,4.25
+https://example.org/moviekg/resource/movie/2057,Original Sin,6,3.5
+https://example.org/moviekg/resource/movie/2171,Wet Hot American Summer,6,2.75
+https://example.org/moviekg/resource/movie/251516,Kung Fury,6,3.416666666666666666666667
+https://example.org/moviekg/resource/movie/312221,Creed,6,4.166666666666666666666667
+https://example.org/moviekg/resource/movie/3580,Changeling,6,3.666666666666666666666667
+https://example.org/moviekg/resource/movie/6877,Failure to Launch,6,2.916666666666666666666667
+https://example.org/moviekg/resource/movie/82695,Les Misérables,6,3.333333333333333333333333
+https://example.org/moviekg/resource/movie/9728,Friday the 13th Part III,6,2.166666666666666666666667
+https://example.org/moviekg/resource/movie/11015,The Relic,5,3.3
+https://example.org/moviekg/resource/movie/15512,Monsters vs Aliens,5,3.3
+https://example.org/moviekg/resource/movie/16646,Russian Ark,5,3.6
+https://example.org/moviekg/resource/movie/20391,Paint Your Wagon,5,3.5
+https://example.org/moviekg/resource/movie/2268,The Golden Compass,5,3.2
+https://example.org/moviekg/resource/movie/2750,24 Hour Party People,5,3.3
+https://example.org/moviekg/resource/movie/8869,Eight Legged Freaks,5,2.5
+https://example.org/moviekg/resource/movie/9292,Hudson Hawk,5,2.9
+https://example.org/moviekg/resource/movie/10150,The Last Unicorn,4,4.125
+https://example.org/moviekg/resource/movie/10675,Frantic,4,3.375
+https://example.org/moviekg/resource/movie/11209,The Alamo,4,3.25
+https://example.org/moviekg/resource/movie/13455,Push,4,3.0
+https://example.org/moviekg/resource/movie/15943,The Shaggy D.A.,4,2.25
+https://example.org/moviekg/resource/movie/16263,Girls Just Want to Have Fun,4,3.5
+https://example.org/moviekg/resource/movie/31342,The Love Letter,4,3.5
+https://example.org/moviekg/resource/movie/35791,Resident Evil: Afterlife,4,3.125
+https://example.org/moviekg/resource/movie/4024,Last Year at Marienbad,4,3.25
+https://example.org/moviekg/resource/movie/4349,The Kingdom,4,4.0
+https://example.org/moviekg/resource/movie/6715,The Cure,4,4.25
+https://example.org/moviekg/resource/movie/87078,Suture,4,2.75
+https://example.org/moviekg/resource/movie/9027,The Guru,4,2.75
+https://example.org/moviekg/resource/movie/988,The China Syndrome,4,4.125
+https://example.org/moviekg/resource/movie/102304,Whatever,3,3.666666666666666666666667
+https://example.org/moviekg/resource/movie/11065,O,3,1.5
+https://example.org/moviekg/resource/movie/11535,Rollerball,3,1.0
+https://example.org/moviekg/resource/movie/12589,Jimmy Neutron: Boy Genius,3,3.333333333333333333333333
+https://example.org/moviekg/resource/movie/12611,The Fury,3,3.333333333333333333333333
+https://example.org/moviekg/resource/movie/15794,White Heat,3,3.5
+https://example.org/moviekg/resource/movie/17365,The Parallax View,3,3.333333333333333333333333
+https://example.org/moviekg/resource/movie/19311,$9.99,3,3.833333333333333333333333
+https://example.org/moviekg/resource/movie/25087,Bloodsport II,3,3.666666666666666666666667
+https://example.org/moviekg/resource/movie/25284,The Last Seduction,3,3.666666666666666666666667
+https://example.org/moviekg/resource/movie/30970,Code Unknown,3,3.666666666666666666666667
+https://example.org/moviekg/resource/movie/42015,Swimming to Cambodia,3,4.0
+https://example.org/moviekg/resource/movie/5203,Wild Orchid,3,3.833333333333333333333333
+https://example.org/moviekg/resource/movie/6963,The Weather Man,3,3.166666666666666666666667
+https://example.org/moviekg/resource/movie/9899,The Producers,3,2.833333333333333333333333
+https://example.org/moviekg/resource/movie/11107,Eddie,2,3.0
+https://example.org/moviekg/resource/movie/11361,Halloween 5: The Revenge of Michael Myers,2,3.5
+https://example.org/moviekg/resource/movie/11471,A Better Tomorrow,2,3.5
+https://example.org/moviekg/resource/movie/1362,The Hobbit,2,4.0
+https://example.org/moviekg/resource/movie/13973,Choke,2,3.75
+https://example.org/moviekg/resource/movie/13989,24: Redemption,2,2.25
+https://example.org/moviekg/resource/movie/14633,Ten,2,4.25
+https://example.org/moviekg/resource/movie/1494,Curse of the Golden Flower,2,2.25
+https://example.org/moviekg/resource/movie/16993,Fat City,2,3.25
+https://example.org/moviekg/resource/movie/2087,The Getaway,2,3.5
+https://example.org/moviekg/resource/movie/2262,Veronika Voss,2,4.0
+https://example.org/moviekg/resource/movie/22649,A Farewell to Arms,2,3.0
+https://example.org/moviekg/resource/movie/22958,The Shape of Things,2,3.5
+https://example.org/moviekg/resource/movie/257344,Pixels,2,2.5
+https://example.org/moviekg/resource/movie/26039,Point Blank,2,4.0
+https://example.org/moviekg/resource/movie/36568,Paulie,2,1.5
+https://example.org/moviekg/resource/movie/37144,True Crime,2,4.0
+https://example.org/moviekg/resource/movie/40206,The Inspector General,2,3.0
+https://example.org/moviekg/resource/movie/49320,Ambush,2,3.5
+https://example.org/moviekg/resource/movie/60304,Hansel & Gretel: Witch Hunters,2,2.25
+https://example.org/moviekg/resource/movie/66027,Women in Love,2,4.0
+https://example.org/moviekg/resource/movie/661,The Marriage of Maria Braun,2,2.75
+https://example.org/moviekg/resource/movie/72207,The Five-Year Engagement,2,2.75
+https://example.org/moviekg/resource/movie/82865,"God Said, 'Ha!'",2,3.5
+https://example.org/moviekg/resource/movie/8456,Never Back Down,2,3.75
+https://example.org/moviekg/resource/movie/9056,Police Story,2,4.0
+https://example.org/moviekg/resource/movie/10090,Reno 911!: Miami,1,4.0
+https://example.org/moviekg/resource/movie/10733,The Alamo,1,4.0
+https://example.org/moviekg/resource/movie/11244,The Meteor Man,1,2.5
+https://example.org/moviekg/resource/movie/12201,Edge of Darkness,1,2.0
+https://example.org/moviekg/resource/movie/12536,Home Alone 4,1,1.0
+https://example.org/moviekg/resource/movie/13186,Wrong Turn 2: Dead End,1,1.0
+https://example.org/moviekg/resource/movie/13511,Rawhead Rex,1,4.0
+https://example.org/moviekg/resource/movie/13553,The Driller Killer,1,3.0
+https://example.org/moviekg/resource/movie/13571,True Colors,1,4.0
+https://example.org/moviekg/resource/movie/1377,Houseboat,1,4.0
+https://example.org/moviekg/resource/movie/14118,Dedication,1,4.0
+https://example.org/moviekg/resource/movie/14776,How to Get Ahead in Advertising,1,1.0
+https://example.org/moviekg/resource/movie/15560,Mission to Mir,1,4.5
+https://example.org/moviekg/resource/movie/15876,The Enemy Below,1,5.0
+https://example.org/moviekg/resource/movie/15981,Dead Leaves,1,4.5
+https://example.org/moviekg/resource/movie/1629,La Chinoise,1,4.0
+https://example.org/moviekg/resource/movie/16703,This Gun for Hire,1,4.0
+https://example.org/moviekg/resource/movie/18420,City of Industry,1,4.0
+https://example.org/moviekg/resource/movie/18674,The Defender,1,3.0
+https://example.org/moviekg/resource/movie/1984,1984,1,4.5
+https://example.org/moviekg/resource/movie/199373,The Frozen Ground,1,3.5
+https://example.org/moviekg/resource/movie/20405,Puccini for Beginners,1,4.0
+https://example.org/moviekg/resource/movie/21208,Orphan,1,4.0
+https://example.org/moviekg/resource/movie/22112,Criss Cross,1,3.5
+https://example.org/moviekg/resource/movie/2267,The Last Mimzy,1,3.0
+https://example.org/moviekg/resource/movie/2332,Taxi 2,1,2.0
+https://example.org/moviekg/resource/movie/240483,Robot Overlords,1,1.5
+https://example.org/moviekg/resource/movie/244458,The Voices,1,3.5
+https://example.org/moviekg/resource/movie/25161,George Carlin: Jammin' in New York,1,5.0
+https://example.org/moviekg/resource/movie/26573,Dr. Goldfoot and the Bikini Machine,1,2.0
+https://example.org/moviekg/resource/movie/270487,"Hail, Caesar!",1,3.0
+https://example.org/moviekg/resource/movie/282984,Irrational Man,1,3.0
+https://example.org/moviekg/resource/movie/30061,Justice League: Crisis on Two Earths,1,4.5
+https://example.org/moviekg/resource/movie/30250,Cold Souls,1,3.5
+https://example.org/moviekg/resource/movie/30304,Picture Bride,1,5.0
+https://example.org/moviekg/resource/movie/30548,Zerophillia,1,5.0
+https://example.org/moviekg/resource/movie/30941,The Anderson Tapes,1,3.0
+https://example.org/moviekg/resource/movie/31526,Queen Christina,1,4.0
+https://example.org/moviekg/resource/movie/31681,Hell in the Pacific,1,4.0
+https://example.org/moviekg/resource/movie/320588,"Hello, My Name Is Doris",1,4.0
+https://example.org/moviekg/resource/movie/331446,Sharknado 3: Oh Hell No!,1,1.0
+https://example.org/moviekg/resource/movie/33519,Amityville: A New Generation,1,1.0
+https://example.org/moviekg/resource/movie/33560,Totally Fucked Up,1,5.0
+https://example.org/moviekg/resource/movie/342521,Keanu,1,1.0
+https://example.org/moviekg/resource/movie/34714,Diamond Men,1,3.5
+https://example.org/moviekg/resource/movie/37818,The Allnighter,1,3.0
+https://example.org/moviekg/resource/movie/37997,Permanent Vacation,1,3.5
+https://example.org/moviekg/resource/movie/39102,Dragon Ball Z: Lord Slug,1,3.5
+https://example.org/moviekg/resource/movie/39108,Dragon Ball Z: Wrath of the Dragon,1,3.5
+https://example.org/moviekg/resource/movie/39931,Mark of the Devil,1,3.0
+https://example.org/moviekg/resource/movie/41971,The Moderns,1,4.0
+https://example.org/moviekg/resource/movie/42172,Hardcore,1,4.0
+https://example.org/moviekg/resource/movie/42700,The Night of the Generals,1,0.5
+https://example.org/moviekg/resource/movie/43079,Mad About Mambo,1,2.0
+https://example.org/moviekg/resource/movie/43390,Summer Stock,1,2.0
+https://example.org/moviekg/resource/movie/43942,Freakonomics,1,2.0
+https://example.org/moviekg/resource/movie/46159,Stand Up and Cheer!,1,2.5
+https://example.org/moviekg/resource/movie/46625,The End of Violence,1,2.0
+https://example.org/moviekg/resource/movie/49291,Time and Tide,1,3.0
+https://example.org/moviekg/resource/movie/49671,Paragraph 175,1,3.5
+https://example.org/moviekg/resource/movie/51360,The Goat,1,5.0
+https://example.org/moviekg/resource/movie/54752,Firstborn,1,1.5
+https://example.org/moviekg/resource/movie/54795,Keep the Aspidistra Flying,1,0.5
+https://example.org/moviekg/resource/movie/59726,Wake Wood,1,2.5
+https://example.org/moviekg/resource/movie/66599,Love Field,1,4.0
+https://example.org/moviekg/resource/movie/71670,Hostel: Part III,1,2.0
+https://example.org/moviekg/resource/movie/77931,The Smurfs 2,1,1.5
+https://example.org/moviekg/resource/movie/80717,Violeta Went to Heaven,1,4.0
+https://example.org/moviekg/resource/movie/82703,Mr. Peabody & Sherman,1,3.0
+https://example.org/moviekg/resource/movie/85242,Underworld,1,2.5
+https://example.org/moviekg/resource/movie/86959,Getting It Right,1,2.5
+https://example.org/moviekg/resource/movie/919,Blood: The Last Vampire,1,3.0

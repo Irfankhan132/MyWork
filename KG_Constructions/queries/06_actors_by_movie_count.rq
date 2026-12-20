@@ -1,0 +1,15 @@
+# Which actors appear in the most distinct movies in our selected dataset?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+select ?actor ?actorName (COUNT(DISTINCT ?movie) as ?movieCount)
+FROM <http://www.ontotext.com/explicit>
+where { 
+	?role a ex:ActingRole ;
+       ex:heldBy ?actor;
+       ex:inMovie ?movie.
+    ?movie a ex:Movie .
+    ?actor rdfs:label ?actorName
+} 
+GROUP BY ?actor ?actorName
+ORDER BY DESC(?movieCount) LCASE(STR(?actorName)) STR(?actor) # Rank by movie count, then name and URI.
+LIMIT 20

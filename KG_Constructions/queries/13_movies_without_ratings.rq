@@ -1,0 +1,15 @@
+#Which movies have no ratings recorded in our graph?
+PREFIX ex: <https://example.org/moviekg/ontology/> # Define our ontology namespace.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> # Define the label namespace.
+
+SELECT ?movie ?title
+FROM <http://www.ontotext.com/explicit> # Query explicitly stored statements in GraphDB.
+WHERE {
+    ?movie a ex:Movie ; 
+           rdfs:label ?title . 
+    FILTER NOT EXISTS { 
+        ?rating a ex:Rating ;
+                ex:ratedMovie ?movie . 
+    } # End the absence check.
+} 
+ORDER BY LCASE(STR(?title)) STR(?movie) 
