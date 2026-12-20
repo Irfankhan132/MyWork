@@ -1,4 +1,4 @@
-# Movie Knowledge Graph: Construction and Validation
+# Movie Knowledge Graph: Construction, Validation, and SPARQL Analysis
 
 A Python workflow for integrating movie CSV data into a validated RDF knowledge graph.
 
@@ -6,7 +6,7 @@ This project combines data profiling, cleaning, identifier reconciliation, RDF s
 
 The current implementation contains **174,867 RDF triples**, representing **1,000 movies**, their connected entities and roles, and selected user ratings.
 
-> **Status:** RDF construction and validation are completed for the selected scope. SPARQL querying and a natural-language question-answering application are planned.
+> **Status:** RDF construction, validation, GraphDB import, and a collection of 16 SPARQL queries are completed for the selected scope. Query results have been exported as CSV files. Independent evaluation of all query answers and a natural-language question-answering application remain future work.
 
 ## Table of Contents
 
@@ -22,6 +22,7 @@ The current implementation contains **174,867 RDF triples**, representing **1,00
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Generated Outputs](#generated-outputs)
+- [GraphDB and SPARQL Queries](#graphdb-and-sparql-queries)
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
 - [Future Research Directions](#future-research-directions)
@@ -55,7 +56,7 @@ The implemented checks support conversion fidelity within the defined scope. The
 3. How can the conversion be checked against the selected, prepared source data?
 4. How can the resulting graph support structured retrieval and future natural-language question answering?
 
-The current implementation addresses data preparation, graph construction, and validation. Retrieval and question answering are planned extensions.
+The current implementation addresses data preparation, graph construction, validation, and structured retrieval through SPARQL. Natural-language question answering remains a planned extension.
 
 ## Current Results
 
@@ -235,7 +236,7 @@ Each rating records:
 - The decimal score.
 - The original Unix timestamp.
 
-This preserves individual observations and supports future aggregation through SPARQL.
+This preserves individual observations and supports the implemented SPARQL rating statistics and rankings.
 
 User identifiers are scoped to `ratings_small.csv`. Identical user numbers in different ratings files are not assumed to represent the same person.
 
@@ -324,12 +325,14 @@ This demonstrates why equal triple counts alone are insufficient to verify an ex
 | RDFLib | RDF construction and Turtle serialization |
 | pySHACL | Structural validation |
 | Jupyter notebooks | Incremental implementation and inspection |
+| GraphDB | Persistent RDF storage and query execution |
+| SPARQL 1.1 | Retrieval, joins, aggregation, filtering, and UNION |
 | VS Code | Development environment |
 | `ast.literal_eval` | Nested literal parsing |
 | `hashlib` and `json` | Deterministic identifiers |
 | `decimal` | Exact decimal processing |
 
-**Planned:** GraphDB for persistent RDF storage and SPARQL querying.
+Query definitions are saved as `.rq` files, with exported CSV results in `queries/Results/`.
 
 ## Project Structure
 
@@ -341,6 +344,15 @@ KG_Constructions/
 ├── 01_data_inspection.ipynb
 ├── dataset/
 │   └── Downloaded source CSV files
+├── queries/
+│   ├── 01_count_resources_by_class.rq
+│   ├── 02_list_movies.rq
+│   ├── ... (queries 03–15)
+│   ├── 16_comedy_and_drama_movies.rq
+│   ├── findClasses.rq
+│   ├── findProperties.rq
+│   └── Results/
+│       └── query-result_2.csv ... query-result_16.csv
 └── rdf/
     ├── movie_schema.ttl
     ├── sample_movie.ttl
@@ -425,6 +437,65 @@ This file contains:
 
 SHACL shapes, validation reports, and earlier exports are separate from the final domain-data export.
 
+## GraphDB and SPARQL Queries
+
+### Repository and Import
+
+The final graph was imported into the local GraphDB repository `movies-kg`. Import `rdf/movies_1000_with_ratings.ttl` as Turtle into the default graph. This file already contains the movie and rating schema statements.
+
+SHACL shapes, validation reports, and intermediate graph exports are separate artifacts and are not required for these domain-data queries.
+
+The repository returned **174,867 explicit triples**, matching the exported graph count. All 11 queried instance-class totals matched the prepared graph, including **1,000 movies**, **19,055 people**, **2,463 ratings**, and **570 users**.
+
+A query including inferred statements returned **197,268 triples**. The saved analytical queries use GraphDB's explicit-statements dataset to make the retrieval scope clear:
+
+```sparql
+FROM <http://www.ontotext.com/explicit> # Restrict the query to explicit statements in GraphDB.
+```
+
+This dataset IRI is GraphDB-specific. When using another RDF store, adapt the dataset clause to that store's configuration. Matching triple and class counts are import sanity checks; exact Turtle round-trip verification was performed separately in Python.
+
+### Query Collection
+
+Open a saved query from [queries/](queries/), paste its contents into the GraphDB SPARQL editor with `movies-kg` selected, and run it.
+
+| Query | Question or purpose | Main techniques |
+|---|---|---|
+| [01](queries/01_count_resources_by_class.rq) | Resource counts by class | Aggregation and DISTINCT |
+| [02](queries/02_list_movies.rq) | Movie titles, release dates, and runtimes | OPTIONAL and ordering |
+| [03](queries/03_movies_by_genre.rq) | Movie counts per genre | Joins and GROUP BY |
+| [04](queries/04_movie_cast_and_characters.rq) | Movie cast and character names | Role joins and OPTIONAL |
+| [05](queries/05_movie_directors.rq) | Movie directors | Job matching and DISTINCT |
+| [06](queries/06_actors_by_movie_count.rq) | Actors ranked by distinct movie count | COUNT DISTINCT |
+| [07](queries/07_movies_with_shared_actors.rq) | Movie pairs sharing actors | Self-joins, FILTER, and HAVING |
+| [08](queries/08_production_companies_by_movie_count.rq) | Companies ranked by movie count | Aggregation |
+| [09](queries/09_movies_by_country_and_language.rq) | Country–language co-occurrence in movies | Joins and OPTIONAL |
+| [10](queries/10_search_movies_by_keyword.rq) | Movies matching keyword text | VALUES, CONTAINS, and LCASE |
+| [11](queries/11_movie_rating_statistics.rq) | Average ratings and rating counts | AVG and COUNT |
+| [12](queries/12_top_rated_movies.rq) | Top average ratings with at least 10 ratings | HAVING and ranking |
+| [13](queries/13_movies_without_ratings.rq) | Movies without recorded ratings | FILTER NOT EXISTS |
+| [14](queries/14_actors_who_directed_same_movie.rq) | People who acted in and directed the same movie | Shared-variable joins |
+| [15](queries/15_movie_actors_or_directors.rq) | Acting or directing participation | UNION and BIND |
+| [16](queries/16_comedy_and_drama_movies.rq) | Movies belonging to both Comedy and Drama | Intersection through conjunctive patterns |
+
+The supporting queries [findClasses.rq](queries/findClasses.rq) and [findProperties.rq](queries/findProperties.rq) discover vocabulary used in an unfamiliar graph.
+
+### Saved Results and Interpretation
+
+CSV exports are stored in [queries/Results/](queries/Results/), using filenames such as `query-result_2.csv` through `query-result_16.csv`. The current file inventory does not include a separate CSV export for query 01; its class counts are documented above.
+
+Interpret the results within the selected scope:
+
+- Rating statistics use the **2,463 imported ratings** covering **202 selected movies**.
+- Movie and actor rankings describe the selected graph, not complete careers or production histories.
+- Shared cast indicates recorded participation in both movies; it is not a measured recommendation score.
+- Country–language combinations indicate co-occurrence within a movie, not a country-specific language contribution.
+- Query 12 uses a chosen threshold of 10 ratings; this does not establish statistical reliability.
+- Query 16 requires both Comedy and Drama through matching patterns; SPARQL has no `INTERSECT` keyword.
+- Saved CSV files reflect the query's filters, ordering, and any `LIMIT`; they are not necessarily full graph exports.
+
+Query execution and result export demonstrate working retrieval. Independently comparing every result with expected source-derived answers remains a planned evaluation step.
+
 ## Limitations
 
 - The graph represents a selection of 1,000 movies.
@@ -435,7 +506,10 @@ SHACL shapes, validation reports, and earlier exports are separate from the fina
 - The schema uses custom RDF/RDFS terms; alignment with established vocabularies is future work.
 - Large-scale runtime and memory usage have not been benchmarked.
 - Dependency versions have not yet been pinned.
-- GraphDB deployment, SPARQL evaluation, and question answering are not yet implemented.
+- GraphDB storage and SPARQL queries are implemented; independent answer evaluation and natural-language question answering remain future work.
+- Queries using `LIMIT` export only the requested portion of the results.
+- Some people have multiple preserved name labels, which can produce multiple rows per person.
+- Missing ratings indicate absence from the imported subset, not absence of ratings in the original sources or the real world.
 
 ## Roadmap
 
@@ -450,9 +524,11 @@ SHACL shapes, validation reports, and earlier exports are separate from the fina
 | SHACL validation | Completed |
 | Source-to-RDF comparisons | Completed |
 | Verified Turtle export | Completed |
-| GraphDB repository setup | Planned |
-| SPARQL competency questions | Planned |
-| Query-result evaluation | Planned |
+| GraphDB repository setup and RDF import | Completed |
+| Explicit triple and class-count verification in GraphDB | Passed |
+| 16 SPARQL queries and vocabulary-discovery queries | Implemented |
+| Query execution and CSV result exports | Completed |
+| Independent evaluation of all query answers | Planned |
 | Pipeline modularization | Planned |
 | Dependency pinning | Planned |
 | Natural-language question answering | Future extension |
@@ -461,7 +537,7 @@ SHACL shapes, validation reports, and earlier exports are separate from the fina
 
 ### Structured Retrieval
 
-Define competency questions, implement SPARQL queries, and compare query results with independently prepared expected answers.
+Extend the existing 16-query collection and compare results with independently prepared expected answers. Record correctness, execution time, and coverage without treating successful execution alone as evidence of answer correctness.
 
 ### Semantic Interoperability
 
@@ -499,7 +575,7 @@ The report is organized into three main chapters:
 2. **RDF Knowledge Graph Construction and Validation**
 3. **SPARQL Querying and Knowledge Retrieval**
 
-The first two chapters document the completed implementation. The third will describe the retrieval stage after implementation and evaluation.
+The first two chapters document data preparation, construction, and validation. The third documents GraphDB setup, the implemented SPARQL questions, saved results, and their interpretation. Independent evaluation of all query answers remains future work.
 
 A future chapter may address natural-language question answering.
 
