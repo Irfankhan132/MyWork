@@ -6,7 +6,7 @@ This project combines data profiling, cleaning, identifier reconciliation, RDF s
 
 The current implementation contains **174,867 RDF triples**, representing **1,000 movies**, their connected entities and roles, and selected user ratings.
 
-> **Status:** RDF construction, validation, GraphDB import, and a collection of 16 SPARQL queries are completed for the selected scope. Query results have been exported as CSV files. All 16 queries now have documented evaluation checks: **14 passed, 2 partial passes, 0 failed, and 0 pending**. The evaluation notebook was rerun successfully after restarting the kernel. Natural-language question answering remains future work.
+> **Status:** RDF construction, validation, GraphDB import, and a collection of 16 SPARQL queries are completed for the selected scope. Query results have been exported as CSV files. All 16 queries now have documented evaluation checks: **16 passed, 0 partial passes, 0 failed, and 0 pending**. The evaluation notebook was rerun successfully after restarting the kernel. Natural-language question answering remains future work.
 
 ## Table of Contents
 
@@ -503,7 +503,7 @@ The exported results are evaluated in the separate notebook described below. Suc
 
 ## SPARQL Result Evaluation
 
-The [evaluation notebook](02_sparql_evaluation.ipynb) compares GraphDB CSV exports with reconstructed expectations. All 16 queries have documented checks: **14 passed, 2 partial passes, 0 failed, and 0 pending**. Restarting the kernel and running all cells reproduced these totals.
+The [evaluation notebook](02_sparql_evaluation.ipynb) compares GraphDB CSV exports with reconstructed expectations. All 16 queries have documented checks: **16 passed, 0 partial passes, 0 failed, and 0 pending**. Restarting the kernel and running all cells reproduced these totals.
 
 “Passed” refers to the stated scope for that query, not verification of every possible property of its output. Query 1 checks import consistency against the local Turtle file using direct RDFLib triple iteration without inference. The other checks reconstruct expectations from source CSVs and saved preparation artifacts, including the selected movie IDs/titles and prepared ratings. These checks assess agreement with those references, not independent real-world factual accuracy.
 
@@ -514,8 +514,8 @@ The [evaluation notebook](02_sparql_evaluation.ipynb) compares GraphDB CSV expor
 | 01 | Passed | 11 | Class URIs, explicit instance counts, and order against the local Turtle file; import consistency | [CSV](evaluation/01_class_count_comparison.csv) |
 | 02 | Passed | 20 | Movie URIs, saved selection titles, source release dates, numeric runtimes and missing values, first-20 selection, and order | [CSV](evaluation/02_movie_list_comparison.csv) |
 | 03 | Passed | 20 | Genre URIs, labels, and distinct movie counts; exact group coverage | [CSV](evaluation/03_genre_count_comparison.csv) |
-| 04 | Partial pass | 50 | Returned movie–actor–character combinations, saved titles, and source actor names; multiplicity, selection, and order unchecked | [CSV](evaluation/04_returned_cast_character_comparison.csv) |
-| 05 | Partial pass | 70 | Returned movie–director URI relationships exist in source credits; titles, names, multiplicity, selection, and order unchecked | [CSV](evaluation/05_returned_director_membership_comparison.csv) |
+| 04 | Passed | 50 | Movie and actor URIs, saved titles, source actor names, character values, multiplicity, first-50 selection, and order | [CSV](evaluation/04_cast_ranking_comparison.csv) |
+| 05 | Passed | 70 | Movie and director URIs, saved titles, source director names, multiplicity, first-70 selection, and order | [CSV](evaluation/05_director_ranking_comparison.csv) |
 | 06 | Passed | 20 | Actor URIs, names, distinct movie counts, top-20 selection, and order | [CSV](evaluation/06_actor_ranking_comparison.csv) |
 | 07 | Passed | 20 | Movie URI pairs, distinct shared-actor counts, top-20 selection, and order; titles unchecked | [CSV](evaluation/07_shared_actor_ranking_comparison.csv) |
 | 08 | Passed | 20 | Company URIs, names, distinct movie counts, top-20 selection, and order | [CSV](evaluation/08_company_ranking_comparison.csv) |
@@ -537,7 +537,7 @@ The [evaluation summary](evaluation/sparql_evaluation_summary.csv) records each 
 - Position-by-position comparisons check the evaluated rankings and result limits.
 - Distinct source relationships prevent repeated credits from inflating distinct-actor or movie counts.
 - Rating counts are compared exactly; decimal averages use an absolute tolerance of `1e-12`.
-- Returned-row membership checks for Queries 4 and 5 verify supported answers but do not establish completeness, multiplicity, or correct limited-result selection.
+- Queries 4 and 5 reconstruct distinct role identities and join all preserved person names to saved movie titles. Comparisons retain projected row multiplicity and check the ordered first 50 and first 70 rows, respectively. Query 4 reconstructs the acting-role URI used as an unprojected sorting key.
 
 For example, Query 11 matched all **2,463 ratings across 202 movies**, Query 13 matched **798 movies without imported ratings**, and Query 16 matched **94 movies in both Comedy and Drama**. Query 10 returned **36** matching rows despite a limit of 50.
 
@@ -548,12 +548,12 @@ For example, Query 11 matched all **2,463 ratings across 202 movies**, Query 13 
 3. Export every query result as CSV into `queries/Results/`, using `query-result_1.csv` through `query-result_16.csv`. Preserve export order and match each export to the saved query version.
 4. Open `02_sparql_evaluation.ipynb` and select the project's `.venv` kernel.
 5. Set `project_folder` to the checkout location. The development path was `D:\numan\MyWork\KG_Constructions`.
-6. Keep the final summary cell after all comparison cells, then restart the kernel and run all cells in order.
+6. Keep the Query 4 comparison after Query 5, whose parsing helpers and reconstructed labels it reuses. Keep the final summary cell after all comparison cells, then restart the kernel and run all cells in order.
 7. Review assertions, per-query reports, and the final summary; save the executed notebook.
 
-### Remaining Evaluation Work
+### Evaluation Scope and Further Work
 
-Queries 4 and 5 remain partial. Their returned relationships passed, but complete verification requires reproducing role-level multiplicity, all relevant labels, ordering, and the limited-result boundary. Query 4 orders partly by a role URI that is not included in its CSV projection. Selected field and ordering exclusions for other queries are listed explicitly above. Query 1's count agreement does not prove complete graph equivalence or source-to-RDF fidelity.
+All 16 queries passed their documented checks. Queries 4 and 5 now include projected fields, role-derived multiplicity, limited-result selection, and ordering. The source reconstruction follows the supplied normalization rules; Query 4 also depends on the exact JSON encoding and types used to generate acting-role identifiers. Selected field and ordering exclusions for other queries are listed explicitly above and remain opportunities for broader coverage. Query 1's count agreement does not prove complete graph equivalence or source-to-RDF fidelity.
 
 ## Limitations
 
@@ -565,7 +565,7 @@ Queries 4 and 5 remain partial. Their returned relationships passed, but complet
 - The schema uses custom RDF/RDFS terms; alignment with established vocabularies is future work.
 - Large-scale runtime and memory usage have not been benchmarked.
 - Dependency versions have not yet been pinned.
-- All 16 SPARQL queries have scoped evaluation checks; Queries 4 and 5 retain partial coverage, and some other checks exclude labels or ordering as documented.
+- All 16 SPARQL queries passed their scoped evaluation checks; some checks exclude labels or ordering as documented in the evaluation table.
 - Query 1 uses the local RDF export as its reference, rather than independently reconstructed source counts.
 - Natural-language question answering remains future work.
 - Queries using `LIMIT` export only the requested portion of the results.
@@ -589,9 +589,9 @@ Queries 4 and 5 remain partial. Their returned relationships passed, but complet
 | Explicit triple and class-count verification in GraphDB | Passed |
 | 16 SPARQL queries and vocabulary-discovery queries | Implemented |
 | Query execution and CSV result exports | Completed |
-| Scoped SPARQL result evaluation and CSV comparison reports | 14 passed; 2 partial passes; 0 failed; 0 pending |
+| Scoped SPARQL result evaluation and CSV comparison reports | 16 passed; 0 partial passes; 0 failed; 0 pending |
 | Evaluation notebook restart and Run All | Passed |
-| Complete role-level evaluation of Queries 4 and 5 | Planned |
+| Projected fields, multiplicity, limited-result selection, and ordering for Queries 4 and 5 | Passed |
 | Additional field coverage for scoped checks | Planned |
 | Pipeline modularization | Planned |
 | Dependency pinning | Planned |
@@ -601,7 +601,7 @@ Queries 4 and 5 remain partial. Their returned relationships passed, but complet
 
 ### Structured Retrieval
 
-Extend the evaluated 16-query collection, complete the partial checks for Queries 4 and 5, and cover currently excluded labels and ordering where appropriate. Add execution-time benchmarks and broader coverage tests. Preserve the distinction between source-derived checks and local-RDF import consistency; successful execution alone does not establish answer correctness.
+Extend the evaluated 16-query collection and cover currently excluded labels and ordering where appropriate. Add execution-time benchmarks and broader coverage tests. Preserve the distinction between source-derived checks and local-RDF import consistency; successful execution alone does not establish answer correctness.
 
 ### Semantic Interoperability
 
