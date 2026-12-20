@@ -1,88 +1,55 @@
-# My Work – Projects & MSc Thesis
+# Irfan Khan — Knowledge Graphs, Data Engineering & Full-Stack Development
+
+I build knowledge graphs and web applications. This repository brings together my research, end-to-end software projects, and technical experiments.
+
+[Portfolio](https://irfankhan-portfolio.com) · [LinkedIn](https://www.linkedin.com/in/irfan-khan-developer/)
 
 ## About Me
 
-I am a Software Developer with an MSc in Computer Engineering from the University of Padua, specializing in Web Applications and Data Engineering. My experience includes Java, Python, JavaScript, React, Vue/Nuxt, FastAPI, PostgreSQL, Knowledge Graphs, and AI/LLM-based applications. I enjoy building full-stack applications and intelligent systems, and I am particularly interested in software engineering, data engineering, knowledge graphs, and AI.
+I’m a software developer based near Stuttgart, Germany. I hold an MSc in Computer Engineering from the University of Padua, where I specialized in Web Applications and Data Engineering, and a BSc in Software Engineering from COMSATS University Islamabad.
 
-## Projects
+My work with **knowledge graphs and data management** starts with profiling, cleaning, and integrating source data. I model entities and relationships in RDF, validate graph structure with SHACL, and compare the resulting graph against the prepared source data to check what was preserved during conversion. I use GraphDB and SPARQL to explore and query the data. My master’s thesis focused on knowledge graph embeddings for link prediction.
 
-### 🏨 Property Maintenance Portal (PHP, Laravel REST APIs, React.js, JavaScript, PostgreSQL, Vite, Postman)
-A role-based property maintenance platform where tenants report repair issues with optional photos, managers review and assign requests, and technicians record progress and resolution notes. The application tracks the full request lifecycle, preserves status history, and includes secure tenant invitation management for individual rental units.
+I also build **full-stack web applications and AI-powered document tools**. My work includes React and Vue/Nuxt frontends, REST APIs with Laravel, Spring Boot, and FastAPI, and applications backed by relational or vector databases. I’m interested in making both the underlying data and the software that uses it dependable.
 
-### 🩺 Medical-Chatbot
-An AI-powered Medical Document Assistant that allows users to upload PDF documents and ask questions about their content.  
-It uses FastAPI, Streamlit, LangChain, Pinecone, HuggingFace embeddings, Groq LLMs, PostgreSQL, JWT authentication, and Retrieval-Augmented Generation (RAG).  
-The system supports hybrid search, reranking, conversation memory, document summaries, citations, multiple chat sessions, and an evaluation dashboard.
+## Featured Projects
 
-### 🏥 ClinicBookingSystem
-A full-stack clinic booking application for managing patient appointments, doctors, services, and available time slots.  
-The frontend provides a responsive booking interface, while the backend handles appointment management and database operations.  
-The project demonstrates full-stack development using React, Express, APIs, and database-driven application logic.
+| Project | What I built |
+| --- | --- |
+| [Movie Knowledge Graph: Construction, Validation & SPARQL Analysis](./KG_Constructions) | A Python pipeline that integrates movie CSV datasets into an RDF graph of **1,000 movies and 174,867 triples**. It reconciles MovieLens, TMDB, and IMDb identifiers, validates the graph with SHACL, and checks the RDF against the prepared source data. I loaded the graph into GraphDB, ran **16 SPARQL queries**, and exported their results as CSV files. Independent evaluation of the query answers and natural-language question answering are planned. |
+| [Property Maintenance Portal](./PropertyMaintenancePortal) | A Laravel, React, and PostgreSQL application for managing repairs from submission to closure. Tenants report issues with optional photos, managers assign work to technicians linked to the property, and technicians document repairs. The portal includes role-based dashboards, single-use invitations, multi-property technician assignments, and a request history. |
+| [MSc Thesis: Link Prediction in Knowledge Graphs](./MyThesis) | A comparative study of six knowledge graph embedding models: TransE, ComplEx-N3, TuckER, CrossE, SimplE, and TorusE. I built Python workflows for data preparation, training, and evaluation across FB15K, FB15K-237, WN18, and WN18RR using Mean Reciprocal Rank and Hits@K. |
+| [Football Knowledge Graph & Semantic Data Engineering](./KnowledgeGraphProject) | A semantic data project based on football player and market-value data. I cleaned and transformed source data with Python, modeled the domain with OWL and RDF, and queried the resulting graph with SPARQL in GraphDB. |
+| [Medical Document Assistant](./Medical-Chatbot) | A document question-answering application built with FastAPI, Streamlit, LangChain, and Pinecone. Users can upload PDFs and ask questions about their contents. The system uses retrieval-augmented generation (RAG), hybrid search, and reranking to provide answers with citations to the source documents. |
+| [Clinic Booking System](./ClinicBookingSystem) | A full-stack React, Express, and PostgreSQL application for managing doctors, services, appointment availability, and bookings. |
 
-### 💬 ChatApp-IN-JAVA
-A desktop chat application developed in Java to explore network programming and client-server communication.  
-The project demonstrates communication between users using Java sockets and networking concepts.  
-It helped me gain practical experience with Java application development and socket-based systems.
+## Other Projects and Experiments
 
-### 🏨 HospitalManagementSystem
-A Hospital Management System developed as part of my Advanced Programming Language course.  
-The application was built using Java with HTML/CSS for the interface and PostgreSQL for data storage.  
-It demonstrates Java application development, database integration, and management of healthcare-related information.
+- [Desktop Chat Application](./ChatApp-IN-JAVA) — Java client–server messaging built with sockets.
+- [Hospital Management System](./HospitalManagementSystem) — A Java and PostgreSQL coursework project for managing hospital records.
+- [Nuxt Project](./nuxt_project) — A Vue/Nuxt application using Nuxt UI, Supabase, and Zod.
+- [Invoice AI](./invoice_ai) — An experiment in extracting and processing information from invoices.
+- [Other Projects](./OtherProejcts) — A Java/Tomcat clothing store, Python/Keras hand gesture recognition, and hands-on Vue.js exercises.
+- [Java Projects](./JavaProject) and [Python Exercises](./PythonTask) — Smaller projects focused on object-oriented programming, problem-solving, and data processing.
 
-### ☕ JavaProject
-This folder contains Java programming projects and exercises developed while strengthening my object-oriented programming skills.  
-The projects cover practical implementation of Java concepts, application logic, and problem-solving.  
-It demonstrates my foundation in Java and object-oriented software development.
+## Technical Skills
 
-### 🌐 KnowledgeGraphProject
-A Knowledge Graph and data engineering project based on football player and market-value data from Transfermarkt.  
-The project includes ontology modeling, OWL/RDF, Python-based data cleaning and serialization, GraphDB, SPARQL queries, and data analysis.  
-It demonstrates practical experience with Semantic Web technologies, graph data modeling, data engineering, and visualization.
+| Area | Technologies and methods |
+| --- | --- |
+| Knowledge graphs & semantic data | RDF, RDFS, OWL, Turtle, SHACL, SPARQL, GraphDB, Neo4j, Cypher, RDFLib, pySHACL |
+| Data engineering | Data profiling, cleaning, integration, identifier reconciliation, source-to-graph verification, pandas, SQL, PostgreSQL, MySQL |
+| Full-stack development | Java, Python, PHP, JavaScript, TypeScript, React, Vue, Nuxt, Laravel, Spring Boot, FastAPI, Node.js, Express, REST APIs |
+| Applied AI | Retrieval-augmented generation, LangChain, Hugging Face embeddings, Pinecone, hybrid search, reranking, and document question answering |
+| Development tools | Git, Docker, Linux, Postman, Jenkins, CI/CD, Jupyter |
 
+## Research and Professional Interests
 
-### 🎓 MyThesis
-This folder contains my MSc thesis completed in Computer Engineering at the University of Padua.  
-My research focused on Knowledge Graph Embeddings for Link Prediction and evaluated models including TransE, ComplEx-N3, TuckER, CrossE, SimplE, and TorusE.  
-The repository contains thesis material, experimental results, model comparisons, and related research outputs.
+I’m interested in **knowledge graph construction, semantic data integration, data quality, and graph-based information retrieval**. In particular, I want to explore how validated graphs can support more reliable question answering, and how to evaluate whether a system’s answers are supported by the underlying data.
 
-### 🧩 OtherProjects
-This folder contains additional projects developed while exploring different areas of software development and machine learning.  
-Projects include a Python/Keras Hand Gesture Recognition System, a Java/Tomcat online clothing store, and Vue.js development exercises.  
-These projects demonstrate experience across machine learning, web development, frontend technologies, Java, Python, and databases.
+I’m open to **research and software opportunities in Germany**, particularly in knowledge graphs, data engineering, applied AI, and full-stack development.
 
-### 🐍 PythonTask
-This folder contains Python programming tasks and exercises created while developing my Python skills.  
-It includes practical examples focused on programming logic, data processing, and problem-solving.  
-The work demonstrates my experience using Python for software development and technical tasks.
+## Certifications
 
-### 🧾 invoice_ai
-An experimental AI-oriented project focused on intelligent invoice/document processing.  
-The project explores how software and AI techniques can be applied to extract and process information from invoices.  
-It represents my continued work with automation, document processing, and AI-based applications.
-
-### 💚 nuxt_project
-A modern web application developed using Nuxt and Vue.js.  
-The project uses technologies including Nuxt, Vue, Vue Router, Nuxt UI, Supabase, Zod, and responsive UI components.  
-It demonstrates my experience developing modern frontend/full-stack applications with the Vue/Nuxt ecosystem.
-
----
-
-## 🛠️ Technical Skills
-
-**Languages:** Java, Python, JavaScript, TypeScript, PHP, SQL  
-
-**Web & Frameworks:** React.js, Vite, Express.js, Vue.js, Nuxt, FastAPI, Spring Boot, Django, Flask, Node.js, Streamlit, RESTFull APIs, WebSockets, Laravel, WordPress
-
-**Databases and Engineering:** PostgreSQL, MySQL, MongoDB, Neo4j, GraphDB, Pinecone DB, Oracal DB, RDBMS, Queries, Data Integration, Data Analysis
-
-**AI & Data:** LangChain, RAG, Knowledge Graphs, HuggingFace, TensorFlow/Keras, SPARQL Queries, Pandas, PyTorch, Prompt Engineering, AI-Assisted Development
-
-**Tools & DevOps:** Git, Docker, Linux Operating System, CI/CD Pipelines, Jenkins, Eclipse, IntelliJ, NetBeans, GraphDB, Wikidata Server, Protege, VS Code, Jupyter Notebook, ETL, ELT, Jira, Slack, AWS (Basics)
-
----
-
-## 📜 Certifications
-
-- [Neo4j GraphAcademy Certificate](https://graphacademy.neo4j.com/c/fb29dbdc-ac84-41a8-a53b-1333fd0438f0/)
-- [Data Analysis with Python](https://courses.cognitiveclass.ai/certificates/4d247790dddc4cc59449553292fbb849)
-- [Neo4j GraphAcademy Certificate](https://graphacademy.neo4j.com/c/f6b7dfa1-8a12-4850-8083-194fe5a65326/)
+- [Neo4j GraphAcademy — Certificate 1](https://graphacademy.neo4j.com/c/fb29dbdc-ac84-41a8-a53b-1333fd0438f0/)
+- [Neo4j GraphAcademy — Certificate 2](https://graphacademy.neo4j.com/c/f6b7dfa1-8a12-4850-8083-194fe5a65326/)
+- [Data Analysis with Python — Cognitive Class](https://courses.cognitiveclass.ai/certificates/4d247790dddc4cc59449553292fbb849)
